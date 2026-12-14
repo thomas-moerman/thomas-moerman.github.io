@@ -145,7 +145,7 @@ h3{font-size:calc(var(--item) * var(--u))}
 /* scarlet never sits on scarlet, so this button is shell */
 .contact .btn{background:var(--shell);color:var(--ink);width:100%;min-height:max(4rem, 108 * var(--u));margin-top:calc(16 * var(--u));font-size:max(1.375rem, 32 * var(--u));border-radius:calc(14 * var(--u))}
 .contact .btn:hover{background:var(--ink);color:var(--shell)}
-.phone:has(.btn:hover) .set{transform:translateY(calc(-8 * var(--u))) rotate(-3deg)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.phone:has(.btn:hover) .set{transform:translateY(calc(-8 * var(--u))) rotate(-3deg)}}
 .email{margin-inline:-1rem;margin-top:calc(26 * var(--u));font-size:max(1.0625rem, 22 * var(--u));text-align:center}
 .email a{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding-block:.6em}
 
@@ -245,7 +245,8 @@ h3{font-size:calc(var(--item) * var(--u))}
 /* ---- drawing with scroll: the pen sits 74% down the window, 78% on tablets, 85% on phones ---- */
 @keyframes draw{from{stroke-dashoffset:1.01;stroke-opacity:0}4%{stroke-opacity:1}to{stroke-dashoffset:0}}
 @keyframes fillin{from,55%{fill-opacity:0}to{fill-opacity:1}}
-@keyframes wipe{0%{background-position:0 0,100% 50%;background-size:200% 100%,0 62%}99%{background-size:200% 100%,0 62%}100%{background-position:100% 0,100% 50%;background-size:200% 100%,100% 62%}}
+@keyframes wipe{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes plate{0%,99%{scale:0 1}to{scale:1 1}}
 @keyframes hoist{from{transform:translateY(var(--drop))}to{transform:translateY(var(--lift))}}
 @keyframes swing{0%{transform:translateY(-.2em) rotate(-4deg)}15%{transform:translateY(-.2em) rotate(2.5deg)}32%{transform:translateY(-.2em) rotate(-2.5deg)}49%{transform:translateY(-.2em) rotate(2deg)}66%{transform:translateY(-.2em) rotate(-2deg)}83%{transform:translateY(-.2em) rotate(1.5deg)}100%{transform:translateY(-.2em) rotate(-1deg)}}
 /* where a row is taller than its drawing the line runs on by itself; that piece is drawn when the pen gets there, not before */
@@ -260,7 +261,11 @@ h3{font-size:calc(var(--item) * var(--u))}
     .dr path:not(.art path){animation:draw linear both;animation-timeline:--sec;stroke-dasharray:1 1.02;animation-range:cover calc(var(--pen) + var(--a) * var(--u)) cover calc(var(--pen) + var(--b) * var(--u))}
     .dr path.hole:not(.art path),.dr path.hotf:not(.art path){animation-name:draw,fillin}
     /* the words on the belt turn pale exactly where the belt passes behind them */
-    .past .belt .fact{background:linear-gradient(90deg,var(--ink) 50%,var(--shell) 50%) 100% 0/200% 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 50%/100% 62% no-repeat;-webkit-background-clip:text,padding-box;background-clip:text,padding-box;color:transparent;animation:wipe linear both;animation-timeline:--sec;animation-range:cover calc(var(--pen) + var(--wa) * var(--u)) cover calc(var(--pen) + var(--wb) * var(--u))}
+    .past .belt{position:relative;z-index:0}
+    .past .belt .fact{position:relative;background:linear-gradient(90deg,var(--ink) 50%,var(--shell) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wipe linear both}
+    /* the dark plate under the words is a box of its own: Firefox does not clip to text next to a second background */
+    .past .belt .fact::before{content:"";position:absolute;z-index:-1;inset:19% 0;background:var(--ink);transform-origin:100% 50%;animation:plate linear both}
+    .past .belt .fact,.past .belt .fact::before{animation-timeline:--sec;animation-range:cover calc(var(--pen) + var(--wa) * var(--u)) cover calc(var(--pen) + var(--wb) * var(--u))}
     .contact .dr path:not(.art path){--win:calc(100% - 100vh - 30vh);animation-range:cover calc(30vh + var(--a) * var(--win)) cover calc(30vh + var(--b) * var(--win))}
   }
 }
@@ -391,3 +396,24 @@ main:has(>.note)+.short h2{font-size:calc(86 * var(--u))}
   .read .end path.hotf{animation-name:draw,fillin}
 }}
 @media (forced-colors:active){h1,h2{forced-color-adjust:none;color:CanvasText}.title,.short h2{background:none}.ln,.hook,.trolley,.set,.sc::after{display:none}.btn{border:2px solid ButtonText}.past .belt .fact{color:CanvasText;background:none;animation:none}.notes li,.prose :is(th,td){border-color:CanvasText}}
+
+/* ==================== Motion: changing pages, pressing a button ==================== */
+/* Between pages the old page fades off the new one, which lies under it from the first frame. The header has the same place and
+   colours on every page, so it stands still. Without support, or when a reader wants less motion, the page just changes */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  @view-transition{navigation:auto}
+  /* WebKit draws the change too high by as much as the page is scrolled, for example on Back. A transform, even of 0, corrects it */
+  ::view-transition{transform:translate(0)}
+  ::view-transition-group(root),::view-transition-new(root){animation:none}
+  ::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:120ms var(--ease-out) both vt-out}
+}
+@keyframes vt-out{to{opacity:0}}
+/* a button goes down fast and springs back: 16% past its size, about half a pixel a side. The wide one shrinks less, so both travel
+   the same. Under the pointer it counts as a little wider than it looks, or a press on its edge would miss and lose the hover colour */
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background-color 160ms var(--ease-out),scale 300ms linear(0,.145,.449,.76,.994,1.124,1.163,1.141,1.092,1.041,1.002,.98,.973,.977,.985,1)}
+  .btn:active{scale:.96;transition-duration:160ms,100ms;transition-timing-function:var(--ease-out)}
+  .contact .btn:active{scale:.98}
+  .btn:is(:hover,:active){position:relative}
+  .btn:is(:hover,:active)::before{content:"";position:absolute;inset:-2.5%}
+}
