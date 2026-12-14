@@ -2,12 +2,18 @@
 layout: default
 ---
 {% assign w = content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 %}
-<article class="page wrap" aria-labelledby="post-h">
-  <p class="back"><a href="{{ '/notes/' | relative_url }}">All notes</a></p>
-  <header>
-    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time> / {{ w }} min read</p>
-    <h1 id="post-h" class="display">{{ page.title | escape }}</h1>
-  </header>
-  <div class="prose">{{ content }}</div>
+<article class="note" aria-labelledby="note-h">
+<section class="top"><div class="sc">
+<svg class="ln L-d " viewBox="0 0 1440 430" aria-hidden="true" focusable="false"><path class="m" d="M1368 360L1368 434"/><path class="m o" d="M1368 362L1352.3 318.9Q1351.7 317.3 1351.7 315.6L1351.7 111.7Q1351.7 104 1359.4 104L1376.6 104Q1384.3 104 1384.3 111.7L1384.3 315.6Q1384.3 317.3 1383.7 318.9Z"/><path class="hole" d="M1368 362L1362.3 346.5C1365.4 349.1 1370.6 349.1 1373.7 346.5Z"/><path class="hotf" d="M1354.2 133.2L1354.2 112.6C1354.2 108.3 1356.8 106.6 1359.4 106.6L1376.6 106.6C1379.2 106.6 1381.8 108.3 1381.8 112.6L1381.8 133.2Z"/><path class="t" d="M1351.7 317.3C1356 308.7 1360.3 308.7 1362.8 315.6C1365.4 308.7 1370.6 308.7 1373.2 315.6C1375.7 308.7 1380 308.7 1384.3 317.3"/><path class="t" d="M1362.8 308.7L1362.8 150.4M1373.2 308.7L1373.2 150.4M1351.7 150.4L1384.3 150.4M1351.7 135L1384.3 135"/></svg>
+<svg class="ln L-t " viewBox="0 0 768 330" aria-hidden="true" focusable="false"><path class="m" d="M730 262L730 334"/><path class="m o" d="M730 264L716.8 227.9Q716.3 226.6 716.3 225.1L716.3 90.5Q716.3 84 722.8 84L737.2 84Q743.7 84 743.7 90.5L743.7 225.1Q743.7 226.6 743.2 227.9Z"/><path class="hole" d="M730 264L725.2 251C727.8 253.2 732.2 253.2 734.8 251Z"/><path class="hotf" d="M718.5 108.5L718.5 91.2C718.5 87.6 720.6 86.2 722.8 86.2L737.2 86.2C739.4 86.2 741.5 87.6 741.5 91.2L741.5 108.5Z"/><path class="t" d="M716.3 226.6C719.9 219.4 723.5 219.4 725.7 225.1C727.8 219.4 732.2 219.4 734.3 225.1C736.5 219.4 740.1 219.4 743.7 226.6"/><path class="t" d="M725.7 219.4L725.7 122.9M734.3 219.4L734.3 122.9M716.3 122.9L743.7 122.9M716.3 109.9L743.7 109.9"/></svg>
+<svg class="ln L-p " viewBox="0 0 390 220" aria-hidden="true" focusable="false"><path class="m" d="M371 178L371 224"/><path class="m o" d="M371 180L361.8 154.9Q361.5 154 361.5 153L361.5 79.5Q361.5 75 366 75L376 75Q380.5 75 380.5 79.5L380.5 153Q380.5 154 380.2 154.9Z"/><path class="hole" d="M371 180L367.7 171C369.5 172.5 372.5 172.5 374.3 171Z"/><path class="hotf" d="M363 92L363 80C363 77.5 364.5 76.5 366 76.5L376 76.5C377.5 76.5 379 77.5 379 80L379 92Z"/><path class="t" d="M361.5 154C364 149 366.5 149 368 153C369.5 149 372.5 149 374 153C375.5 149 378 149 380.5 154"/><path class="t" d="M368 149L368 102M374 149L374 102M361.5 102L380.5 102M361.5 93L380.5 93"/></svg>
+<h1 id="note-h" class="title">{{ page.title | escape }}</h1>
+<p class="when"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time> <span>{{ w }} min read</span></p>
+</div></section>
+<section class="read sec"><div class="sc">
+<div class="prose">
+{{ content | replace: '<table>', '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>' | replace: '</table>', '</table></div>' | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}
+</div>
+<a class="link back" href="{{ '/notes/' | relative_url }}">All notes</a>
+</div></section>
 </article>
-{% include cta.html %}

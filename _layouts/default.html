@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% capture full_title %}{% if page.seo_title %}{{ page.seo_title }}{% elsif page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
-{% capture desc %}{{ page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | default: site.description | escape }}{% endcapture %}
+{% capture desc %}{{ page.description | default: page.excerpt | strip_html | normalize_whitespace | truncate: 160 | default: site.description | escape_once }}{% endcapture %}
 <title>{{ full_title }}</title>
 <meta name="description" content="{{ desc }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -13,18 +13,17 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="preload" href="{{ '/assets/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ '/assets/fonts/familjen.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/alumni-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <div class="wrap bar">
+  <div class="bar">
     <a class="logo" href="{{ '/' | relative_url }}" aria-label="t/m, Thomas Moerman, home">t/m</a>
     <nav aria-label="Main">
-      <a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% elsif page.url contains '/notes/' %} aria-current="true"{% endif %}>Notes</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
+      {% endif %}<a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ site.calendar_url }}">Book a call</a>
     </nav>
   </div>
@@ -32,6 +31,6 @@
 <main id="main">
 {{ content }}
 </main>
-{% unless page.footer_in_contact %}{% include footer.html %}{% endunless %}
+{% unless page.footer_in_contact %}{% include cta.html %}{% endunless %}
 </body>
 </html>

@@ -1,433 +1,393 @@
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/bricolage.woff2) format('woff2')}
-@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/familjen.woff2) format('woff2')}
-@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/dmmono400.woff2) format('woff2')}
-/* ---------- Tokens ---------- */
-:root {
-  /* Brand colours (owner rule: these only) */
-  --blue:  #00539C;
-  --anise: #F4E3B5;
-  --deep:  #00325E;
-  --b40:   #99BAD7;   /* never for text */
-  --pale:  #FAF3DE;
+@font-face{font-family:'Alumni Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/alumni-sans.woff2) format('woff2')}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:1 1000;font-display:swap;src:url(../fonts/sofia-sans.woff2) format('woff2')}
 
-  --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --text: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'DM Mono', ui-monospace, monospace;
+/* ==================== Shared: tokens, type, links, buttons, header, footer ==================== */
+:root{
+  --egyptian:#1034A6; --ink:#0B1746; --stone:#BBCCDB; --mist:#DCE5EC; --scarlet:#D9230D; --shell:#F3F7FA;
+  --display:'Alumni Sans','Arial Narrow',Impact,sans-serif;
+  --text:'Sofia Sans',ui-sans-serif,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;background:var(--stone)}
+body{margin:0;overflow-x:clip;container-type:inline-size;min-height:100dvh;display:flex;flex-direction:column;background:var(--stone);color:var(--ink);--on:var(--ink);font-family:var(--text);line-height:1.35;font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{flex:1}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
 
-  --gutter: clamp(1.25rem, 5vw, 6rem);
-  --max: 1680px;
-  --section: clamp(6.5rem, 15vw, 14rem);
+/* One unit for type and drawing, three compositions.
+   wide: 1440 across, also held by the height so one idea fits one screen
+   portrait tablet: 768 across   ·   portrait phone: 390 across */
+body>*{
+  --vb:1440; --u:min(100cqw / 1440, 100svh / 790, 1.6px);
+  --bt:max(.3rem, 14 * var(--u)); --bar:calc(var(--bt) + max(1.5rem + 1.35 * max(1rem, 18 * var(--u)), .7rem + max(1.75rem, 38 * var(--u))));
+  --room:118; --m:72; --lead:max(1.0625rem, 25 * var(--u)); --item:54; --h2:132; --pen:26vh; --sw:6; --st:3.25;
+}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){body>*{--vb:390;--room:70;--u:min(100cqw / 390, 100svh / 660);--m:20;--lead:max(1.0625rem, 19 * var(--u));--item:34;--h2:56;--pen:15vh;--sw:4;--st:2.3}}
+@media (min-width:600px) and (max-aspect-ratio:1/1){body>*{--vb:768;--room:80;--u:min(100cqw / 768, 100svh / 880);--m:40;--lead:max(1.0625rem, 23 * var(--u));--item:48;--h2:90;--pen:22vh;--sw:5.2;--st:2.9}}
+.sc{position:relative;width:calc(var(--vb) * var(--u));margin-inline:auto;min-height:calc(var(--H) * var(--u))}
+:is(.hero,.sec){position:relative;overflow:clip;background:var(--field);color:var(--on)}
+.ln{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none;fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
+.m{stroke-width:var(--sw)}.t{stroke-width:var(--st)}
+.o{fill:var(--field)}.hole{fill:var(--line)}.hotf{fill:var(--scarlet);stroke:none}
+.L-t,.L-p{display:none}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){.L-d{display:none}.L-p{display:block}}
+@media (min-width:600px) and (max-aspect-ratio:1/1){.L-d{display:none}.L-t{display:block}}
+/* if text grows past the drawing, the line runs on to the next section */
+.sc::after{content:"";position:absolute;left:0;transform:translateX(calc(var(--exit) * var(--u) - 50%));top:calc(var(--H) * var(--u));bottom:0;width:calc(var(--sw) * var(--u));background:var(--line)}
+:is(.hero,.contact) .sc::after{display:none}
 
-  /* Type scale: each step is a statement's weight, not a decoration */
-  --t-hero:   clamp(3rem, min(11vw, 19svh), 14rem);
-  --t-h2:     clamp(2.6rem, 7.4vw, 8.5rem);
-  --t-name:   clamp(2.1rem, 5.4vw, 6rem);
-  --t-fact:   clamp(2rem, 4.6vw, 5rem);
-  --t-lead:   clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem);
-  --t-body:   clamp(1.125rem, 1rem + 0.35vw, 1.35rem);
-  --t-small:  0.8125rem;
+h1,h2,h3,.fact{font-family:var(--display);font-weight:700;letter-spacing:-.004em;line-height:.86;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h1,.contact h2{font-weight:900;letter-spacing:-.008em;line-height:.82}
+h2>span{display:block}
+h1 i,h2 i{font-style:normal}
+.lead{font-size:var(--lead);line-height:1.32;text-wrap:balance}
+.lead span{display:block}
 
-  --ease-out: cubic-bezier(.2, .7, .2, 1);
+.link,.prose a{font-weight:700;text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.2em;transition:text-decoration-thickness 150ms var(--ease-out)}
+.link:hover,.prose a:hover{text-decoration-thickness:.18em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:max(3.25rem, 64 * var(--u));padding:0 max(1.6rem, 34 * var(--u));border-radius:calc(8 * var(--u));background:var(--scarlet);color:var(--shell);font:700 max(1.0625rem, 24 * var(--u))/1 var(--text);white-space:nowrap;text-decoration:none;transition:background-color 160ms var(--ease-out)}
+.btn:hover{background:var(--ink)}
+.btn:active{background:var(--egyptian)}
+:focus-visible{outline:3px solid var(--on);outline-offset:4px;border-radius:3px}
+::selection{background:var(--egyptian);color:var(--shell)}
+.skip{position:absolute;left:1rem;top:-10rem;z-index:10;padding:.75rem 1.25rem;background:var(--ink);color:var(--shell)}.skip:focus{top:1rem}
+
+/* header: sits over the top of the page, under the crane arm on the home page */
+.site{position:relative;z-index:2;margin-bottom:calc(-1 * min(var(--bar), var(--room) * var(--u)))}
+.bar{width:calc(var(--vb) * var(--u));margin-inline:auto;min-height:var(--bar);padding:var(--bt) calc(var(--m) * var(--u)) 0;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:0 clamp(1rem, 4.6cqw, 2.4rem)}
+.logo{font:900 max(1.75rem, 38 * var(--u))/1 var(--display);text-decoration:none;padding-block:.35rem}
+.site nav{display:flex;flex-wrap:wrap;gap:0 clamp(.9rem, 3.8cqw, 1.9rem)}
+.site nav a{font-size:max(1rem, 18 * var(--u));text-decoration:none;padding-block:.75rem;white-space:nowrap}
+.site nav a:hover,.site nav a[aria-current]{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.25em}
+
+/* footer: inside the closing block, which every page ends with */
+.site-foot{grid-column:1/-1;padding:max(1.25rem, 24 * var(--u)) calc(var(--m) * var(--u)) max(1rem, 28 * var(--u));font-size:max(.9375rem, 17 * var(--u))}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 2rem}
+.foot-row ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;align-items:center}
+.foot-row a{display:inline-block;padding-block:.8em;font-weight:400}
+
+/* ==================== Home ==================== */
+/* Text is in normal flow. Each row is at least as tall as its part of the drawing, so the two line up,
+   and a row that needs more (a reader's own text spacing, a longer translation) pushes the rest down. */
+.sec .sc{display:grid;grid-template-columns:100%;align-content:start}
+.sc>:is(h2,ul,.lead,.link,.site-foot){position:relative}
+
+/* ---- 1 hero ---- */
+.hero{--field:var(--stone);--on:var(--ink);--line:var(--egyptian)}
+.hero .sc{min-height:max(750 * var(--u), 100svh - 40 * var(--u));display:flex;flex-direction:column;padding:calc(136 * var(--u)) calc(var(--m) * var(--u)) calc(44 * var(--u))}
+.hero .foot{top:auto;bottom:0}
+.hero .block{fill:var(--egyptian);stroke:none}
+/* the hoist: "job." starts low on a long cable (--drop) and ends right under the arm (--lift). --jt is where its box
+   stands in the hero, --arm the underside of the arm plus the trolley, .72em the hook with its ropes, --run the scroll it takes */
+.hero h1{--hh:max(750 * var(--u), 100svh - 40 * var(--u));--jt:calc(var(--hh) - 102 * var(--u) - max(67 * var(--u), 4.25rem) - .82em);--arm:156;--run:160;
+  --lift:min(0px, var(--arm) * var(--u) + .72em - var(--jt));--drop:clamp(.28em, 24.5svh + var(--lift), .36em);
+  --em:calc(202 * var(--u));--tx:3.742;position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--em);clip-path:inset(0 -200cqw -100vh)}
+.hero h1>span{position:relative;display:block}
+.job{display:inline-block;position:relative;margin-left:.06em}
+.job b{display:inline-block;font-weight:inherit;transform:translateY(-.2em) rotate(-4deg);transform-origin:50% 40%}
+.hook{position:absolute;z-index:-1;left:.4em;top:-.4em;width:1em;height:1em;overflow:visible;fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;--sw:2.5;--st:1.35}
+.trolley{position:absolute;top:calc(-2 * var(--u));left:calc(var(--tx) * var(--em) - .17 * var(--em));width:calc(.34 * var(--em));height:calc(16 * var(--u));border:calc(var(--sw) * var(--u)) solid var(--line);border-top:0;border-radius:0 0 calc(5 * var(--u)) calc(5 * var(--u))}
+.act{display:flex;align-items:center;gap:calc(40 * var(--u));margin-top:calc(58 * var(--u))}
+.hero .lead{max-width:calc(540 * var(--u))}
+.hero .lead span{white-space:nowrap}
+
+/* ---- 2 team ---- */
+.proof{--field:var(--egyptian);--on:var(--shell);--line:var(--stone)}
+.proof .sc{grid-template-rows:minmax(calc(218 * var(--u)),auto) minmax(calc(114 * var(--u)),auto) calc(578 * var(--u))}
+.proof .ln{top:auto;bottom:0}
+.proof .sc::after{top:0;bottom:calc(var(--H) * var(--u));transform:translateX(calc(var(--in) * var(--u) - 50%))}
+.proof h2{padding:calc(88 * var(--u)) 0 calc(20 * var(--u)) calc(var(--m) * var(--u))}
+.proof .lead{margin-left:calc(var(--m) * var(--u));width:calc(760 * var(--u))}
+
+/* ---- 3 ways in ---- */
+.ways{--field:var(--mist);--on:var(--ink);--line:var(--egyptian)}
+.ways .sc{grid-template-rows:minmax(calc(728 * var(--u)),auto)}
+.ways h2{padding:calc(86 * var(--u)) calc(var(--m) * var(--u)) 0}
+/* one pitch for the three offers: equal gaps on the floor line, each text under the left edge of its drawing */
+.ways ul{display:grid;grid-template-columns:473.5fr 473.5fr 321fr;padding:0 calc(60 * var(--u)) calc(70 * var(--u)) calc(112 * var(--u))}
+.ways li{padding-right:calc(50 * var(--u))}
+h3{font-size:calc(var(--item) * var(--u))}
+.ways p{text-wrap:balance;font-size:var(--lead);margin-top:calc(12 * var(--u));max-width:calc(330 * var(--u))}
+.ways .hot{stroke:var(--scarlet)}
+
+/* ---- 4 background: the name is the only big heading, the four facts share one size, the MSc leads by place ---- */
+.past{--field:var(--stone);--on:var(--ink);--line:var(--ink);--cy:547.8;--bh:120;--r1:265;--r2:409}
+.past .sc{grid-template-rows:minmax(calc(var(--r1) * var(--u)),auto)}
+.past h2{padding:calc(88 * var(--u)) 0 0 calc(var(--m) * var(--u))}
+.past .b{fill:var(--ink);stroke:none}.past .k{stroke:var(--stone);stroke-width:calc(var(--sw) * .7px)}.past .st{stroke:var(--egyptian);stroke-width:var(--st)}
+.past ul{display:grid;grid-template-columns:calc(426 * var(--u)) 1fr;grid-template-rows:minmax(calc((var(--r2) - var(--r1)) * var(--u)),auto) minmax(calc((var(--cy) - var(--r2)) * var(--u)),auto) auto;padding:0 0 calc(40 * var(--u)) calc(var(--m) * var(--u))}
+.past :is(.msc,.belt){grid-column:1/-1}
+.fact{font-size:calc(var(--item) * var(--u))}
+/* with a reader's own text spacing these can reach the belt; the field colour keeps them readable */
+.past li:not(.belt)>*{width:fit-content;background:var(--field)}
+.detail{font-size:var(--lead);margin-top:calc(14 * var(--u))}
+.detail .link{display:block;width:max-content;padding-block:.35em}
+.past .belt .fact{color:var(--shell);height:calc(var(--bh) * var(--u));display:flex;align-items:center;width:max-content;max-width:100%;background:linear-gradient(var(--ink),var(--ink)) 100% 50%/100% 62% no-repeat}
+.past .belt .detail{margin-top:calc(40 * var(--u));width:calc(500 * var(--u))}
+
+/* ---- 5 story ---- */
+.story{--field:var(--mist);--on:var(--ink);--line:var(--egyptian)}
+.story .sc{grid-template-rows:minmax(calc(373 * var(--u)),auto)}
+.story h2{padding:calc(96 * var(--u)) calc(var(--m) * var(--u)) 0}
+.story .link{justify-self:start;margin-left:calc(var(--m) * var(--u));font-size:max(1.1875rem, 28 * var(--u));padding-block:.5em}
+
+/* ---- 6 the call ---- */
+.contact{--field:var(--scarlet);--on:var(--shell);--line:var(--shell)}
+.contact .sc{grid-template-columns:calc(924 * var(--u)) calc(444 * var(--u));grid-template-rows:1fr auto;align-content:stretch}
+.contact h2{font-size:calc(171 * var(--u));padding:calc(150 * var(--u)) calc(60 * var(--u)) 0 calc(var(--m) * var(--u))}
+.ask{position:relative}.ask .lead{font-size:max(1.1875rem, 32 * var(--u));margin:calc(34 * var(--u)) 0 0 calc(var(--m) * var(--u));max-width:calc(640 * var(--u))}
+.phone{position:relative;margin-top:calc(292 * var(--u))}
+.set{display:block;width:100%;height:auto;overflow:visible;fill:var(--scarlet);stroke:var(--shell);stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform 220ms var(--ease-out);transform-origin:85% 100%;position:relative;z-index:1}
+.set .mid{fill:none}
+/* scarlet never sits on scarlet, so this button is shell */
+.contact .btn{background:var(--shell);color:var(--ink);width:100%;min-height:max(4rem, 108 * var(--u));margin-top:calc(16 * var(--u));font-size:max(1.375rem, 32 * var(--u));border-radius:calc(14 * var(--u))}
+.contact .btn:hover{background:var(--ink);color:var(--shell)}
+.phone:has(.btn:hover) .set{transform:translateY(calc(-8 * var(--u))) rotate(-3deg)}
+.email{margin-inline:-1rem;margin-top:calc(26 * var(--u));font-size:max(1.0625rem, 22 * var(--u));text-align:center}
+.email a{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding-block:.6em}
+
+/* where each drawing ends: the height of its section and where the line leaves it, in units; --wa and --wb are where the belt starts and leaves its words */
+.proof .sc{--H:910;--exit:1368;--in:1300}.ways .sc{--H:942;--exit:1368}.past .sc{--H:913;--exit:1174.48}.story .sc{--H:941;--exit:1368}.contact .sc{--H:804;--exit:0}.past .fact{--wa:575.6;--wb:621.5}
+/* the section headings share one size at each width */
+:is(.proof,.ways,.past,.story) h2{font-size:calc(var(--h2) * var(--u))}
+
+/* ==== portrait tablet ==== */
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .proof .sc{--H:838;--exit:730;--in:728}.ways .sc{--H:1284;--exit:730}.past .sc{--H:815;--exit:636.4}.story .sc{--H:986;--exit:730}.contact .sc{--H:980;--exit:0}.past .fact{--wa:454.7;--wb:494.7}
+  h2 i{display:block}.story h2 i,.past h2 i{display:inline}
+  .proof .sc{grid-template-rows:minmax(calc(269 * var(--u)),auto) minmax(calc(114 * var(--u)),auto) calc(455 * var(--u))}
+  .proof h2{padding:calc(76 * var(--u)) 0 calc(16 * var(--u)) calc(var(--m) * var(--u))}
+  .proof .lead{width:calc(560 * var(--u))}
+  .ways .sc{grid-template-rows:minmax(calc(264 * var(--u)),auto)}
+  .ways h2{padding-top:calc(52 * var(--u));padding-right:0}
+  .ways ul{grid-template-columns:100%;grid-template-rows:minmax(calc(306 * var(--u)),auto) minmax(calc(344 * var(--u)),auto) auto;padding:0 0 calc(40 * var(--u))}
+  .ways li{padding:0;width:calc(290 * var(--u));margin-left:calc(420 * var(--u))}.ways li:nth-child(2){width:calc(250 * var(--u));margin-left:calc(76 * var(--u))}
+  .story .sc{grid-template-rows:minmax(calc(280 * var(--u)),auto)}
+  .story h2{padding-top:calc(76 * var(--u))}
+  .contact .sc{grid-template-columns:100%;grid-template-rows:minmax(calc(457 * var(--u)),auto) 1fr auto}
+  .contact h2{font-size:calc(116 * var(--u));padding:calc(76 * var(--u)) 0 0 calc(var(--m) * var(--u))}.ask .lead{font-size:max(1.1875rem, 27 * var(--u));margin-top:calc(20 * var(--u))}
+  .phone{margin:0 calc(150 * var(--u))}
+}
+/* ==== portrait phone ==== */
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){
+  .proof .sc{--H:622;--exit:371;--in:371}.ways .sc{--H:1364;--exit:371}.past .sc{--H:766;--exit:344}.story .sc{--H:801;--exit:371}.contact .sc{--H:819;--exit:0}.past .fact{--wa:448.4;--wb:467.5}
+  h2 i{display:block}
+  .proof .sc{grid-template-rows:minmax(calc(184 * var(--u)),auto) minmax(calc(100 * var(--u)),auto) calc(338 * var(--u))}
+  .proof h2{padding:calc(56 * var(--u)) 0 calc(20 * var(--u)) calc(var(--m) * var(--u))}
+  .proof .lead{margin-left:calc(20 * var(--u));width:calc(318 * var(--u))}
+  .ways .sc{grid-template-rows:minmax(calc(414 * var(--u)),auto)}
+  .ways h2{padding:calc(60 * var(--u)) 0 0 calc(20 * var(--u))}
+  .ways ul{grid-template-columns:100%;grid-template-rows:minmax(calc(320 * var(--u)),auto) minmax(calc(466 * var(--u)),auto) auto;padding:0 0 calc(40 * var(--u)) calc(46 * var(--u))}
+  .ways li{padding:0;width:calc(290 * var(--u))}
+  .ways p{max-width:none;margin-top:calc(8 * var(--u))}
+  .story .sc{grid-template-rows:minmax(calc(181 * var(--u)),auto)}
+  .story h2{padding-top:calc(60 * var(--u))}.story h2 i{display:inline}
+  .contact .sc{grid-template-columns:100%;grid-template-rows:minmax(calc(415 * var(--u)),auto) 1fr auto}
+  .contact h2{font-size:calc(64 * var(--u));padding:calc(66 * var(--u)) 0 0 calc(20 * var(--u))}.ask .lead{font-size:max(1.1875rem, 20 * var(--u));margin-top:calc(14 * var(--u));max-width:calc(286 * var(--u))}
+  .phone{margin:0 calc(35 * var(--u))}
+  .contact .btn{min-height:calc(76 * var(--u));font-size:max(1.25rem, 24 * var(--u));margin-top:calc(10 * var(--u));border-radius:calc(10 * var(--u))}
+  .email{margin-top:calc(22 * var(--u))}.email a{padding-block:.35em}
+}
+/* ---- 4 background, portrait ---- */
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .past{--cy:476.2;--bh:96;--r1:207;--r2:339}.past h2{padding-top:calc(76 * var(--u))}
+  .past ul{grid-template-columns:calc(388 * var(--u)) 1fr}.past .belt .detail{width:calc(350 * var(--u));margin-top:calc(32 * var(--u))}
+}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){
+  .past{--cy:471.6;--bh:58;--r1:206;--p:100}.past h2{padding-top:calc(56 * var(--u))}
+  .past ul{grid-template-columns:100%;grid-template-rows:minmax(calc(var(--p) * var(--u)),auto) minmax(calc(var(--p) * var(--u)),auto) minmax(calc((var(--cy) - var(--r1) - 2 * var(--p)) * var(--u)),auto) auto}
+  .past li:not(.belt)>*{max-width:calc(340 * var(--u))}.detail{margin-top:calc(10 * var(--u))}.msc .detail{font-size:max(1rem, 19 * var(--u))}
+  .past .belt .detail{width:calc(200 * var(--u));margin-top:calc(24 * var(--u))}.detail .link{padding-block:.5em}
+}
+/* ==== landscape ==== */
+@media (min-width:560.02px) and (min-aspect-ratio:10001/10000){
+  .past ul{grid-template-columns:minmax(calc(426 * var(--u)),max-content) 1fr;column-gap:calc(40 * var(--u))}.past li:not(.belt) .detail{white-space:nowrap}
+}
+@media (max-width:760px) and (min-width:560.02px) and (min-aspect-ratio:10001/10000){.detail .link{padding-block:.2em}}
+/* phones on their side: the address takes the room the line leaves, so it stays on one line */
+@media (max-width:760px) and (min-width:560.02px) and (min-aspect-ratio:10001/10000),(max-height:480px) and (min-width:560.02px) and (min-aspect-ratio:10001/10000){.email{font-size:1rem;margin-left:-4rem;margin-right:0;text-align:right}}
+@media (min-width:560.02px) and (min-aspect-ratio:10001/10000) and (max-height:480px){body>*{--bt:0px}.hero .lead{max-width:12.25rem}.act{gap:1.25rem}}
+@media (min-width:560.02px) and (min-aspect-ratio:10001/10000) and (max-width:700px){.hero h1{--drop:.16em}}
+/* under 330px high the drawing is smaller than the words: the address, "Read the story" and the crew sentence keep clear of the line */
+@media (min-width:560.02px) and (min-aspect-ratio:10001/10000) and (max-height:330px){.email{margin-left:-7rem}.proof .lead{padding-bottom:.35em}.story .sc{grid-template-rows:minmax(calc(290 * var(--u)),auto)}.story h2{padding-top:calc(76 * var(--u))}.story .link{padding-block:.25em}}
+
+/* ==== portrait hero: its own picture. "job." ends the second line, the sentence and the button follow ==== */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+  .hero h1{--tx:3.68;--drop:.3em}
+  .job{margin:0}
+  .hero .lead span{display:inline}
+}
+/* phone: the crane arm runs under the menu, the mast is cropped by the right edge of the screen and its left leg runs on as the line.
+   The headline reads as one, then the sentence, then the button, and "job." has the whole height to rise */
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){
+  .hero .sc{min-height:clamp(640 * var(--u), 100svh - 24 * var(--u), 730 * var(--u));padding-top:calc(81 * var(--u));padding-bottom:calc(28 * var(--u))}
+  .hero h1{--em:calc(75 * var(--u));--run:220;--arm:101;
+    --hh:clamp(640 * var(--u), 100svh - 24 * var(--u), 730 * var(--u));--jt:calc(var(--hh) - 70 * var(--u) - 2.64 * var(--lead) - max(3.25rem, 60 * var(--u)) - .82em)}
+  .act{display:block;margin-top:calc(24 * var(--u))}.hero .lead{max-width:calc(336 * var(--u))}
+  .hero .btn{margin-top:calc(18 * var(--u));min-height:max(3.25rem, 60 * var(--u));padding-inline:calc(34 * var(--u))}
+}
+/* low window (a laptop at 300 or 400% zoom): the drawing never gets smaller than life size, and the headline stands straight under the arm, so the first screen has it */
+@media (max-width:560px) and (max-height:480px){body>*{--u:min(100cqw / 390, max(100svh / 660, 1px))}.hero .sc{min-height:calc(418 * var(--u))}.hero h1{--hh:calc(418 * var(--u))}}
+/* tablet: the whole crane stands in view, the headline runs the full width up to the mast
+   and sentence and button share one row under it */
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .hero .sc{--hh:clamp(800 * var(--u), 100svh - 40 * var(--u), 960 * var(--u));min-height:var(--hh);padding-top:calc(108 * var(--u));padding-bottom:calc(48 * var(--u))}
+  .hero h1{--em:calc(137 * var(--u));--run:340;--arm:130;--hh:clamp(860 * var(--u), 100svh - 40 * var(--u), 1120 * var(--u));
+    --row:max(3.5rem, 68 * var(--u), 2.72 * var(--lead));--jt:calc(var(--hh) - 88 * var(--u) - var(--row) - .82em)}
+  .act{flex-direction:row;justify-content:space-between;gap:calc(32 * var(--u));width:calc(608 * var(--u));height:var(--row);margin-top:calc(40 * var(--u))}
+  .hero .lead{max-width:calc(390 * var(--u))}
+  .hero .btn{flex:none;min-height:max(3.5rem, 68 * var(--u))}
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--pale);
-  color: var(--deep);
-  font-family: var(--text);
-  font-size: var(--t-body);
-  line-height: 1.45;
-  font-kerning: normal;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  min-height: 100dvh;
-  display: flex; flex-direction: column;
-}
-main { position: relative; flex: 1; display: flex; flex-direction: column; }
-main > .page { flex: 1 0 auto; width: 100%; }
-h1, h2, h3, p, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
-::selection { background: var(--anise); color: var(--deep); }
-
-.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-
-.display {
-  font-family: var(--display);
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
-  text-wrap: balance;
-}
-
-/* ---------- Links, button, focus ---------- */
-a { color: inherit; }
-.link, .page .back a, .prose a, .intro a, .notes-empty a {
-  text-decoration-line: underline;
-  text-decoration-thickness: 0.075em;
-  text-underline-offset: 0.22em;
-  text-decoration-color: currentColor;
-  transition: text-decoration-thickness 150ms var(--ease-out), text-underline-offset 150ms var(--ease-out);
-}
-.link:hover, .page .back a:hover, .prose a:hover, .intro a:hover, .notes-empty a:hover { text-decoration-thickness: 0.14em; text-underline-offset: 0.16em; }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3.5rem;
-  padding: 0 2rem;
-  border-radius: 999px;
-  background: var(--blue);
-  color: var(--pale);
-  font-family: var(--text);
-  font-size: var(--t-body);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  text-decoration: none;
-  transition: background-color 160ms var(--ease-out);
-}
-.btn:hover { background: var(--deep); }
-
-:focus-visible { outline: 3px solid var(--deep); outline-offset: 4px; border-radius: 4px; }
-.btn:focus-visible { border-radius: 999px; }
-.on-dark :focus-visible { outline-color: var(--anise); }
-
-/* ---------- Header ---------- */
-.site .bar {
-  display: flex; align-items: center; justify-content: space-between;
-  min-height: 5rem;
-  gap: 1rem;
-}
-.logo {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-  line-height: 1;
-  padding-block: 0.5rem;
-}
-.site nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.5rem); }
-.site nav a {
-  font-size: 1rem;
-  text-decoration: none;
-  padding-block: 0.75rem;            /* 44px touch target */
-}
-.site nav a:hover { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.25em; }
-.site nav a[aria-current] { text-decoration: underline; }
-
-/* ---------- 1 Hero ---------- */
-.hero .wrap {
-  min-height: calc(100svh - 5rem);
-  display: flex; flex-direction: column; justify-content: space-between;
-  gap: clamp(2.5rem, 6vh, 6rem);
-  padding-block: var(--hero-pt) var(--hero-pb);
-}
-.hero h1 {
-  font-size: var(--hfs);
-  margin-left: -0.055em;            /* optical alignment of the H stem */
-}
-.hero .lead {
-  font-size: var(--t-lead);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  max-width: 24ch;
-}
-.hero .lead span { display: block; margin-top: 0.15em; }
-.hero .btn { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-
-/* ---------- 2 Proof (one statement, one supporting line) ---------- */
-.proof { background: var(--deep); color: var(--pale); }
-.proof .wrap { padding-block: var(--section); }
-.proof h2 { font-size: var(--t-h2); max-width: 22ch; }
-.proof h2 > span { display: block; text-wrap: balance; }   /* break at the comma: two phrases */
-.proof .lead {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  font-size: var(--t-lead);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  max-width: 26ch;
-  text-wrap: pretty;
-}
-
-/* ---------- 3 Services ---------- */
-.ways .wrap { padding-block: var(--section); }
-.ways h2 { font-size: var(--t-h2); }
-.ways ul { margin-top: clamp(4rem, 9vw, 8rem); display: grid; row-gap: clamp(3rem, 6vw, 5.5rem); }
-.ways li { display: grid; row-gap: 0.9rem; }
-.ways h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: var(--t-name);
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  color: var(--blue);
-}
-.ways p { font-size: var(--t-lead); line-height: 1.3; letter-spacing: -0.01em; max-width: 22ch; }
-
-/* ---------- 4 Background ---------- */
-.past { background: var(--anise); }
-.past .wrap { padding-block: var(--section); }
-.past ul { display: grid; row-gap: clamp(2.5rem, 5vw, 4.5rem); }
-.past .fact {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: var(--t-fact);
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-.past .detail { margin-top: 1rem; font-size: var(--t-body); max-width: 34ch; }
-
-/* ---------- 5 About teaser ---------- */
-.story .wrap { padding-block: var(--section); }
-.story h2 { font-size: var(--t-h2); max-width: 11ch; }
-.story .link { display: inline-block; margin-top: clamp(2rem, 4vw, 3.5rem); font-size: var(--t-lead); font-weight: 600; color: var(--blue); padding-block: 0.4rem; }
-
-/* ---------- 6 Contact + footer ---------- */
-.contact { background: var(--blue); color: var(--pale); }
-.contact .wrap.ask { padding-block: var(--section) clamp(5rem, 11vw, 10rem); }
-.contact h2 { font-size: var(--hfs); margin-left: -0.04em; }
-.contact .actions { margin-top: var(--act); display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
-.contact .btn, .cta .btn { background: var(--anise); color: var(--deep); }
-.contact .btn:hover, .cta .btn:hover { background: var(--pale); }
-.contact .email { font-family: var(--mono); font-size: 0.9375rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.contact .email a { padding-block: 0.6rem; display: inline-block; }
-
-.site-foot { background: var(--blue); color: var(--pale); }
-.foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 0.5rem 2rem;
-  padding-block: 1.75rem 2.25rem;
-  font-family: var(--mono);
-  font-size: var(--t-small);
-  letter-spacing: 0;
-  border-top: 1px solid var(--b40);   /* decorative edge, not text */
-}
-.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; align-items: center; }
-.foot a { display: inline-block; padding-block: 0.7rem; }
-
-/* ---------- Inner pages (about, notes, posts) ---------- */
-.page .back a, .prose a, .intro a, .notes-empty a { color: var(--blue); font-weight: 600; }
-.page { padding-block: clamp(2.5rem, 7vw, 6rem) var(--section); }
-.page h1 { font-size: var(--t-name); max-width: 18ch; overflow-wrap: break-word; margin-bottom: clamp(2rem, 5vw, 4rem); }
-.page .meta { font-size: var(--t-body); margin-bottom: 1rem; }
-.page .back { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-.page .intro { max-width: 36rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.prose { overflow-wrap: break-word; }
-.prose > * + * { margin-top: 1.1em; }
-.prose > * { max-width: 36rem; }
-.prose :is(th, td) { padding: 0.35em 0.75em 0.35em 0; text-align: left; }
-.prose h2, .prose h3, .prose h4 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.03em; color: var(--blue); margin-top: 2em; }
-.prose h4 { font-size: 1.25rem; }
-.prose :is(h2, h3, h4) + * { margin-top: 0.6em; }
-.prose ul { list-style: disc; padding-left: 1.25em; }
-.prose ol { padding-left: 1.25em; }
-.prose li + li { margin-top: 0.35em; }
-.prose li::marker { color: var(--blue); }
-.prose img { display: block; max-width: 100%; height: auto; }
-.prose blockquote { padding-left: 1.25rem; border-left: 3px solid var(--blue); margin-left: 0; margin-right: 0; }
-.prose code { font-family: var(--mono); font-size: 0.875rem; overflow-wrap: anywhere; }
-.prose pre { padding: 1rem; background: var(--anise); white-space: pre-wrap; overflow-wrap: anywhere; }
-.prose :not(pre) > code { background: var(--anise); padding: 0.1em 0.3em; }
-.notes { max-width: 36rem; }
-.notes a { display: block; padding-block: 1rem; text-decoration: none; }
-.notes .t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1; letter-spacing: -0.035em; color: var(--blue); overflow-wrap: break-word; }
-.notes a:hover .t { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
-.notes .meta { display: block; margin: 0.5rem 0 0; }
-.cta { background: var(--blue); color: var(--pale); }
-.cta .wrap { padding-block: clamp(3.5rem, 8vw, 7rem); }
-.cta h2 { font-size: clamp(2.1rem, 5.4vw, 5rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-
-/* ---------- Wider screens ---------- */
-@media (min-width: 768px) {
-  .ways li { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); align-items: baseline; }
-  .ways h3 { grid-column: 1 / span 7; }
-  .ways li p { grid-column: 8 / -1; }
-  .past ul { padding-left: calc((100% + clamp(1rem, 2vw, 2rem)) / 12 * 4); }
-}
-@media (min-width: 1024px) {
-  .hero .act { margin-left: calc((100% + 2rem) / 12 * 6); }
-  .story h2 { max-width: 13ch; }
-}
-/* Phones and portrait tablets: two lines ("Hand off / the whole job."), sized
-   so the longer line fills about 85% of the width. The hero is one group
-   (headline, lead, button) at its natural height; it does not stretch to the
-   fold, so the proof screen starts right after it instead of a gap. */
-@media (max-width: 767.98px), (orientation: portrait) and (max-width: 1199.98px) {
-  .hero .wrap { min-height: 0; justify-content: flex-start; gap: clamp(1.5rem, 4vw, 2.5rem); }
-}
-/* Phone and small tablet in landscape: the fold is short, so the hero goes
-   side by side. */
-@media (orientation: landscape) and (max-height: 560px) {
-  .hero .wrap { min-height: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-block: 1.5rem 2.5rem; }
-  .hero .act { margin-left: 0; max-width: 21rem; flex: none; }
-  .hero .lead { font-size: 1.2rem; }
-  .hero .btn { margin-top: 1.25rem; }
-}
-/* Small phones in landscape (under 760px wide): the side-by-side hero only fits
-   if the headline and the lead column both shrink, so "job." never wraps alone. */
-@media (orientation: landscape) and (max-height: 560px) and (max-width: 759.98px) {
-  .hero .act { max-width: 17rem; }
-}
-/* Wide displays: scale the whole system up instead of floating a small page. */
-@media (min-width: 2000px) {
-  html { font-size: 112.5%; }
-  :root { --max: 2160px; }
-}
-
-/* Skip link: hidden until keyboard focus */
-.skip{position:absolute;left:1rem;top:-10rem;z-index:10;padding:.75rem 1.25rem;background:var(--deep);color:var(--pale);border-radius:999px;text-decoration:none}
-.skip:focus{top:1rem}
-
-/* ================= Signature line (round 5) =================
-   One pen stroke from "job." to "Book a call". Hero pieces are static (drawn at load,
-   no entrance animation); from the proof screen on, the stroke draws with scroll.
-   Fallback (no scroll timelines) and reduced motion: fully drawn, static. */
-:root {
-  --sw: clamp(2px, 1.4px + 0.1vw, 3.25px);   /* stroke width */
-  /* the pen sits 60% down the viewport. On tall screens the page cannot scroll that far (the contact below has
-     to be at least 40vh), so the pen moves up with the same bound the contact uses for its own start (--c0), with
-     a lower bound of the contact's height (section + 22rem) in place of its real height */
-  --scan: min(40vh, calc(var(--section) + 22rem - 15vh));
-}
-.hero, .proof, .ways, .past, .story, .contact { position: relative; overflow: clip; }
-.hero  { --ln: var(--blue);  }
-.proof { --ln: var(--anise); view-timeline: --proof block;   --tl: --proof; }
-.ways  { --ln: var(--blue);  view-timeline: --ways block;    --tl: --ways; }
-.past  { --ln: var(--deep);  view-timeline: --past block;    --tl: --past; }
-.story { --ln: var(--blue);  view-timeline: --story block;   --tl: --story; }
-.contact { --ln: var(--anise); view-timeline: --contact block; --tl: --contact; }
-:is(.hero, .proof, .ways, .past, .story, .contact) > .wrap, .hero h1, .contact .btn { position: relative; }
-.ln {
-  position: absolute; display: block; overflow: visible; pointer-events: none;
-  fill: none; stroke: var(--ln); stroke-width: var(--sw);
-  stroke-linecap: round; stroke-linejoin: round;
-}
-.ln.ns * { vector-effect: non-scaling-stroke; }                       /* static stretch pieces */
-/* scaled pieces: one viewBox unit is --u long, so a stroke of --sw px is --sw / --u units (typed arithmetic;
-   tan(atan2()) with rem/em/vw is wrong in Safari 26) */
-@supports (opacity: calc(1px / 1px)) { .ln.u * { stroke-width: calc(var(--sw) / var(--u)); } }
-/* browsers without scroll timelines or without typed arithmetic draw the line static and fully drawn, so the
-   scaled pieces can use a non-scaling stroke there (no dashes are used) */
-@supports not ((animation-timeline: view()) and (animation-range: cover 1px cover 2px) and (opacity: calc(1px / 1px))) {
-  .ln.u * { vector-effect: non-scaling-stroke; stroke-width: var(--sw); }
-}
-.ln.v { width: 2px; margin-left: -1px; left: var(--x); top: var(--y0); height: calc(var(--y1) - var(--y0)); }
-.ln.h { height: 2px; margin-top: -1px; top: var(--y); left: var(--x0); width: calc(var(--x1) - var(--x0)); }
-.lane { --x: calc(100% - var(--gutter) / 2); }
-
-/* ---- 1 Hero (static) ---- */
-.hero .ul { left: 0; top: 0; width: 7em; height: 3.2em; }
-.hero .r2 { --y: 2.01em; --x0: 6.5em; --x1: calc(100% + var(--gutter) / 2 - 0.2em); }
-.hero .rc { left: calc(100% + var(--gutter) / 2 - 0.2em); top: 2.01em; width: 0.2em; height: 0.2em; }
-.hero .r3 { --x: calc(100% - var(--gutter) / 2); --y0: calc(var(--hero-pt) + 2.21 * var(--hfs) - 1px); --y1: calc(100% - var(--hero-pb)); }
-.hero .r4 { left: var(--gutter); width: calc(100% - 1.5 * var(--gutter)); top: calc(100% - var(--hero-pb)); height: var(--hero-pb); }
-.hero .l3 { --x: 0.055em; --y0: 2.44em; --y1: calc(2.44em + 100vh); }
-/* the one source for the hero size and padding (the line finds the headline and the bottom band from them) */
-.hero { --hfs: var(--t-hero); }
-.hero h1 { font-size: var(--hfs); }
-.hero { --hero-pt: clamp(2rem, 7vh, 7rem); --hero-pb: clamp(2.5rem, 7vh, 6rem); }
-.route-r { display: none; }
-@media (max-width: 1023.98px) { .route-r { display: block; } .route-l { display: none; } }
-@media (max-width: 767.98px), (orientation: portrait) and (max-width: 1199.98px) {
-  .hero { --hero-pb: var(--section); --hfs: clamp(2.5rem, 13.5vw, 8.5rem); }
-}
-@media (orientation: landscape) and (max-height: 560px) {
-  .route-r { display: none; } .route-l { display: block; }
-  .hero { --hfs: clamp(2.75rem, min(8.5vw, 22svh), 6rem); }
-}
-@media (orientation: landscape) and (max-height: 560px) and (max-width: 759.98px) { .hero { --hfs: clamp(2rem, 6.2vw, 3.5rem); } }
-
-/* ---- 2 Proof: growing loops in the top band (more done every month) ---- */
-.proof { --yb: calc(var(--section) * 0.7); --re: calc(var(--section) * 0.2);
-         --ch: calc(var(--section) * 0.5); --cw: calc(var(--ch) * 415.46 / 100); }
-@media (min-width: 768px) { .proof { --ch: calc(var(--section) * 0.56); --cw: calc(var(--ch) * 468.57 / 100); } }
-.proof .p1 { --x: var(--gutter); --y0: 0px; --y1: calc(var(--yb) - var(--re)); --a: 0px; --b: calc(var(--yb) - var(--re)); }
-.proof .p2 { left: var(--gutter); top: calc(var(--yb) - var(--re)); width: var(--re); height: var(--re); --u: calc(var(--re) / 100); --a: calc(var(--yb) - var(--re)); --b: var(--yb); }
-.proof .p3 { --y: var(--yb); --x0: calc(var(--gutter) + var(--re)); --x1: calc(100% - var(--gutter) / 2 - var(--re) - var(--cw)); --a: var(--yb); --b: calc(var(--section) * 0.95); }
-.proof .p4 { right: calc(var(--gutter) / 2 + var(--re)); bottom: calc(100% - var(--yb)); width: var(--cw); --u: calc(var(--ch) / 100); --a: calc(var(--section) * 0.95); --b: calc(var(--section) * 2.1); }
-.proof .p4.s { aspect-ratio: 415.46 / 100; } .proof .p4.l { aspect-ratio: 468.57 / 100; display: none; }
-@media (min-width: 768px) { .proof .p4.s { display: none; } .proof .p4.l { display: block; } }
-.proof .p5 { right: calc(var(--gutter) / 2); top: var(--yb); width: var(--re); height: var(--re); --u: calc(var(--re) / 100); --a: calc(var(--section) * 2.1); --b: calc(var(--section) * 2.25); }
-.proof .p6 { --y0: calc(var(--yb) + var(--re)); --y1: 100%; --a: calc(var(--section) * 2.25); --b: calc(100% - 100vh); }
-
-/* ---- 3 Services, 4 Background: at "Three ways in." the stroke steps in off the margin and
-   walks beside the offers (in the empty column next to their text); above the credentials,
-   which use the full measure, it steps back out to the margin and runs on to the knot.
-   --xi is the inner column. Phones and 1200 up: right of the description column.
-   768-1199: the description column reaches the content edge, so the column between
-   the offer names and their descriptions, just past the end of the heading. ---- */
-.ways, .past {
-  --lx: calc(100% - var(--gutter) / 2);                       /* the margin lane */
-  --r: clamp(1rem, 2vw, 2rem);                                /* corner radius */
-  --S: calc(var(--section) * 0.6);                            /* scroll spent on each crossing */
-  --col8: calc(var(--gutter) + (100% - 2 * var(--gutter) + clamp(1rem, 2vw, 2rem)) * 7 / 12);
-  --xi: min(var(--lx), max(calc(var(--gutter) + 12.9 * var(--t-lead) + 1.75rem), calc(var(--gutter) + 6.5em)));
-}
-.ways .ln, .past .ln { font-size: var(--t-h2); }             /* 1em = the "Three ways in." size */
-@media (min-width: 768px)  { .ways, .past { --xi: min(calc(var(--gutter) + 6.35em), calc(var(--col8) - 1.5rem)); } }
-@media (min-width: 1200px) { .ways, .past { --xi: min(var(--lx), calc(var(--col8) + 12.9 * var(--t-lead) + 1.75rem)); } }
-/* under 358px there is no room beside the offers: the stroke stays in the margin */
-@media (max-width: 357.98px) {
-  .ways, .past { --xi: var(--lx); --r: 0px; --S: 0px; }
-  .ways .w2, .ways .w3, .ways .w4, .past .b2, .past .b3, .past .b4 { display: none; }
-}
-.ways { --yt: calc(var(--section) + 0.78em); }               /* the heading baseline */
-.ways .w1 { --y0: 0px; --y1: calc(var(--yt) - var(--r)); --a: 0px; --b: calc(var(--yt) - var(--r)); }
-.ways .w2 { left: calc(var(--lx) - var(--r)); top: calc(var(--yt) - var(--r)); width: var(--r); height: var(--r); --u: calc(var(--r) / 100);
-            --a: calc(var(--yt) - var(--r)); --b: var(--yt); }
-.ways .w3 { --y: var(--yt); --x0: calc(var(--xi) + var(--r)); --x1: calc(var(--lx) - var(--r)); --a: var(--yt); --b: calc(var(--yt) + var(--S)); }
-.ways .w4 { left: var(--xi); top: var(--yt); width: var(--r); height: var(--r); --u: calc(var(--r) / 100);
-            --a: calc(var(--yt) + var(--S)); --b: calc(var(--yt) + var(--S) + var(--r)); }
-.ways .w5 { --x: var(--xi); --y0: calc(var(--yt) + var(--r)); --y1: 100%; --a: calc(var(--yt) + var(--S) + var(--r)); --b: calc(100% - 100vh); }
-.past { --yo: calc(var(--section) * 0.5); }                  /* middle of the band above the credentials */
-.past .b1 { --x: var(--xi); --y0: 0px; --y1: calc(var(--yo) - var(--r)); --a: 0px; --b: calc(var(--yo) - var(--r)); }
-.past .b2 { left: var(--xi); top: calc(var(--yo) - var(--r)); width: var(--r); height: var(--r); --u: calc(var(--r) / 100);
-            --a: calc(var(--yo) - var(--r)); --b: var(--yo); }
-.past .b3 { --y: var(--yo); --x0: calc(var(--xi) + var(--r)); --x1: calc(var(--lx) - var(--r)); --a: var(--yo); --b: calc(var(--yo) + var(--S)); }
-.past .b4 { left: calc(var(--lx) - var(--r)); top: var(--yo); width: var(--r); height: var(--r); --u: calc(var(--r) / 100);
-            --a: calc(var(--yo) + var(--S)); --b: calc(var(--yo) + var(--S) + var(--r)); }
-.past .b5 { --y0: calc(var(--yo) + var(--r)); --y1: 100%; --a: calc(var(--yo) + var(--S) + var(--r)); --b: calc(100% - 100vh); }
-
-/* ---- 5 Story: a knot (what the IT guy couldn't fix), then straight on ---- */
-.story { --kw: calc(var(--section) * 0.62); --kh: calc(var(--kw) * 117.01 / 100); --ky: calc(var(--section) * 0.08); }
-.story .k1 { --y0: 0px; --y1: calc(var(--ky) + var(--kh) * 1.58 / 117.01); --a: 0px; --b: calc(var(--ky) + var(--kh) * 1.58 / 117.01); }
-.story .k2 { left: calc(100% - var(--gutter) / 2 - var(--kw)); top: var(--ky); width: var(--kw); aspect-ratio: 100 / 117.01; --u: calc(var(--kw) / 100);
-             --a: calc(var(--ky) + var(--kh) * 1.58 / 117.01); --b: calc(var(--ky) + var(--kh) * 1.58 / 117.01 + var(--kh) * 2.2); }
-.story .k3 { --y0: calc(var(--ky) + var(--kh) * 115.42 / 117.01); --y1: 100%; --a: calc(var(--ky) + var(--kh) * 1.58 / 117.01 + var(--kh) * 2.2); --b: calc(100% - 100vh); }
-
-/* ---- 6 Contact: in from the margin, around Book a call. Ends exactly at the bottom of the page ---- */
-.contact { --hfs: var(--t-hero); --act: clamp(2.5rem, 5vw, 4rem); --rc: clamp(1rem, 2vw, 2rem); --cm: 13px;
-           --atop: calc(var(--section) + 1.8 * var(--hfs) + var(--act));
-           --win: calc(100% - 100vh - var(--c0)); --c0: min(var(--scan), calc(100% - 115vh)); }
-@media (max-width: 767.98px), (orientation: portrait) and (max-width: 1199.98px) { .contact { --hfs: clamp(2.5rem, 13.5vw, 8.5rem); } }
-.contact .c1 { --y0: 0px; --y1: calc(var(--atop) - var(--cm) - var(--rc) + 1px); }
-.contact .actions { position: relative; }
-.contact .c2 { left: calc(100% + var(--gutter) / 2 - var(--rc)); top: calc(-1 * var(--cm) - var(--rc)); width: var(--rc); height: var(--rc); --u: calc(var(--rc) / 100); }
-.contact .c3 { --y: calc(-1 * var(--cm)); --x1: calc(100% + var(--gutter) / 2 - var(--rc)); --x0: calc(4rem + 4.76 * var(--t-body) + 38px); }
-.contact .c4 { left: -16px; top: calc(-1 * var(--cm)); width: calc(100% + 60px); height: calc(100% + var(--cm) + 16px); --u: calc((4rem + 4.76 * var(--t-body) + 60px) / 220); }
-.contact .c1 { --a: 0px;                       --b: calc(0.40 * var(--win)); }
-.contact .c2 { --a: calc(0.40 * var(--win));   --b: calc(0.46 * var(--win)); }
-.contact .c3 { --a: calc(0.46 * var(--win));   --b: calc(0.68 * var(--win)); }
-.contact .c4 { --a: calc(0.68 * var(--win));   --b: calc(var(--win) - 4px); }
-.contact .ln.d * { --s0: var(--c0); }
-
-/* keyboard focus takes over from the drawn ring */
-.contact .c4 { transition: opacity 150ms var(--ease-out); }
-.contact .btn:focus-visible .c4 { opacity: 0.3; }
-/* Windows high contrast: the line is decoration, so it steps out */
-@media (forced-colors: active) { .ln { display: none; } }
-
-/* ---- Drawing with scroll ---- */
-@supports (animation-timeline: view()) and (animation-range: cover 1px cover 2px) and (opacity: calc(1px / 1px)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ln.d * {
-      stroke-dasharray: 1 1.02;
-      animation: ln-draw linear both;
-      animation-timeline: var(--tl);
-      animation-range: cover calc(var(--s0, var(--scan)) + var(--a)) cover calc(var(--s0, var(--scan)) + var(--b));
-    }
+/* ---- drawing with scroll: the pen sits 74% down the window, 78% on tablets, 85% on phones ---- */
+@keyframes draw{from{stroke-dashoffset:1.01;stroke-opacity:0}4%{stroke-opacity:1}to{stroke-dashoffset:0}}
+@keyframes fillin{from,55%{fill-opacity:0}to{fill-opacity:1}}
+@keyframes wipe{0%{background-position:0 0,100% 50%;background-size:200% 100%,0 62%}99%{background-size:200% 100%,0 62%}100%{background-position:100% 0,100% 50%;background-size:200% 100%,100% 62%}}
+@keyframes hoist{from{transform:translateY(var(--drop))}to{transform:translateY(var(--lift))}}
+@keyframes swing{0%{transform:translateY(-.2em) rotate(-4deg)}15%{transform:translateY(-.2em) rotate(2.5deg)}32%{transform:translateY(-.2em) rotate(-2.5deg)}49%{transform:translateY(-.2em) rotate(2deg)}66%{transform:translateY(-.2em) rotate(-2deg)}83%{transform:translateY(-.2em) rotate(1.5deg)}100%{transform:translateY(-.2em) rotate(-1deg)}}
+/* where a row is taller than its drawing the line runs on by itself; that piece is drawn when the pen gets there, not before */
+@keyframes runon{from{scale:1 0}to{scale:1 1}}
+@supports (animation-timeline:view()) and (animation-range:cover 1px cover 2px){
+  @media screen and (prefers-reduced-motion:no-preference){
+    /* the hero is the timeline: WebKit does not paint scroll(root). exit-crossing starts at scroll 0 at any window height */
+    .hero{view-timeline:--hero block}
+    .job{animation:hoist ease-out both;animation-timeline:--hero;animation-range:exit-crossing 0px exit-crossing calc(var(--run) * var(--u))}
+    .job b{animation:swing ease-in-out both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%}
+    .sec{view-timeline:--sec block}
+    .dr path:not(.art path){animation:draw linear both;animation-timeline:--sec;stroke-dasharray:1 1.02;animation-range:cover calc(var(--pen) + var(--a) * var(--u)) cover calc(var(--pen) + var(--b) * var(--u))}
+    .dr path.hole:not(.art path),.dr path.hotf:not(.art path){animation-name:draw,fillin}
+    /* the words on the belt turn pale exactly where the belt passes behind them */
+    .past .belt .fact{background:linear-gradient(90deg,var(--ink) 50%,var(--shell) 50%) 100% 0/200% 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 50%/100% 62% no-repeat;-webkit-background-clip:text,padding-box;background-clip:text,padding-box;color:transparent;animation:wipe linear both;animation-timeline:--sec;animation-range:cover calc(var(--pen) + var(--wa) * var(--u)) cover calc(var(--pen) + var(--wb) * var(--u))}
+    .contact .dr path:not(.art path){--win:calc(100% - 100vh - 30vh);animation-range:cover calc(30vh + var(--a) * var(--win)) cover calc(30vh + var(--b) * var(--win))}
   }
 }
-@keyframes ln-draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline:view()) and (animation-range:cover 1px cover 2px){@media screen and (prefers-reduced-motion:no-preference){
+  .sec .sc::after{transform-origin:50% 0;animation:runon linear both;animation-timeline:--sec;animation-range:cover calc(var(--pen) + var(--H) * var(--u)) cover calc(var(--pen) + var(--H) * var(--u) + 40px)}
+  .proof .sc::after{animation-range:cover var(--pen) cover calc(var(--pen) + 12px)}
+}}
+
+/* ==================== Inner pages: About, Notes, a note, the closing block ==================== */
+
+/* one reading size and one column for every long text */
+body>*{--read:clamp(1.125rem, 22 * var(--u), 1.625rem);--col:700;--out:1368}
+@media (min-width:600px) and (max-aspect-ratio:1/1){body>*{--read:max(1.1875rem, 20.5 * var(--u));--col:640;--out:730}}
+/* a phone on its side: the text has a floor, the drawing has not, so the column takes the free room */
+@media (max-width:900px) and (min-width:560.02px) and (min-aspect-ratio:10001/10000){body>*{--col:800}}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){body>*{--read:max(1.125rem, 18 * var(--u));--col:326;--out:371}}
+
+/* ---- opening: the title on the first field, drawing complete from the start ---- */
+:is(.top,.read){position:relative;overflow:clip;background:var(--field);color:var(--on)}
+.top{--field:var(--stone);--on:var(--ink);--line:var(--egyptian)}
+:is(.top,.read) .sc{display:grid;grid-template-columns:100%;align-content:start}
+.top .sc::after{--exit:var(--out)}
+/* the home headline hoists its last word; these titles stand still */
+.title{display:block;position:relative;flex:none;clip-path:none;--t:160;font-size:calc(var(--t) * var(--u));padding:0 calc(var(--m) * var(--u))}
+.top .lead{margin:calc(22 * var(--u)) 0 0 calc(var(--m) * var(--u));max-width:calc(480 * var(--u))}
+
+/* with a reader's own text spacing these can reach the drawing; the field colour keeps them readable */
+:is(.top,.short) .lead,.short h2{width:fit-content;background:var(--field) content-box}
+
+/* ---- long text ---- */
+.read{--field:var(--mist);--on:var(--ink);--line:var(--egyptian)}
+.read .sc{min-height:calc((var(--H) + var(--He,0)) * var(--u));padding:calc(84 * var(--u)) 0 calc(96 * var(--u))}
+.read .sc::after{bottom:calc(var(--He,0) * var(--u))}
+.read .end{top:auto;bottom:0}
+.prose{position:relative;width:min(66ch, var(--col) * var(--u));margin-left:calc(var(--m) * var(--u));font-size:var(--read);line-height:1.6;text-wrap:pretty;overflow-wrap:break-word;min-width:0}
+.prose>*+*{margin-top:1.1em}
+
+/* ---- About ---- */
+/* the title stands above the line, next to the computer, high enough for its comma: placed from the floor up */
+.about .top .sc{align-content:end}
+.about .title{padding-top:calc(110 * var(--u));padding-bottom:calc(96 * var(--u) - .075em);max-width:calc(1000 * var(--u))}
+.about .read .sc{padding-bottom:calc(var(--pb) * var(--u))}
+
+@media (min-width:560.02px) and (min-aspect-ratio:10001/10000){.about .top .ln{top:auto;bottom:0}.about .top .sc::after{display:none}}
+
+/* ---- Notes ---- */
+.index .top .sc{padding-top:calc(122 * var(--u))}
+.notes{padding:0 calc(144 * var(--u)) 0 calc(var(--m) * var(--u));position:relative}
+.notes li{border-top:max(1px, 1.5 * var(--u)) solid color-mix(in srgb, var(--ink) 30%, var(--field))}
+.notes li:first-child{border-top:0}
+.notes a{display:grid;grid-template-columns:1fr max(7rem, 170 * var(--u)) max(4rem, 90 * var(--u));align-items:baseline;gap:0 calc(32 * var(--u));padding:calc(34 * var(--u)) 0 calc(36 * var(--u));text-decoration:none}
+.notes h2{font-size:calc(var(--item) * var(--u));line-height:.96;text-wrap:balance}
+.notes a:hover h2{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.notes p,.when{font-size:max(1rem, 20 * var(--u));white-space:nowrap}
+.list .sc{padding:calc(44 * var(--u)) 0 calc(76 * var(--u))}
+.none{position:relative;font:700 calc(var(--item) * var(--u))/1.02 var(--display);letter-spacing:-.004em;text-wrap:balance;margin-left:calc(var(--m) * var(--u));max-width:calc(760 * var(--u));padding:calc(36 * var(--u)) 0}
+.none a{text-decoration-thickness:.07em;text-underline-offset:.14em}.none a:hover{text-decoration-thickness:.12em}
+
+/* ---- a note ---- */
+.note .title{--t:104;line-height:.9;max-width:calc(1180 * var(--u));text-wrap:balance}
+.note .top .sc{align-content:end;padding:calc(120 * var(--u)) 0 calc(52 * var(--u))}
+.when{display:flex;flex-wrap:wrap;gap:0 1.5em;position:relative;margin:calc(26 * var(--u)) calc(92 * var(--u)) 0 calc(var(--m) * var(--u))}
+.note .read .sc{padding-left:calc(298 * var(--u))}
+.prose h2,.prose h3{line-height:1;text-wrap:balance}
+.prose h2{font-size:2.3em;margin-top:1.15em}.prose h3{font-size:1.55em;margin-top:1.35em}
+.prose :is(h2,h3)+*{margin-top:.6em}.prose h2+*{margin-top:.75em}
+.prose strong{font-weight:700}.prose em{font-style:italic;font-synthesis:style}
+.prose :is(ul,ol){margin-bottom:0;padding-left:1.3em}.prose ul{list-style:disc}.prose li::marker{color:var(--egyptian);font-weight:700}
+.prose li+li,.prose li>:is(ul,ol){margin-top:.4em}.prose :is(li,blockquote)>*+*{margin-top:.6em}
+.prose blockquote{margin:1em 0;padding:0;font:700 1.9em/1.08 var(--display);letter-spacing:-.004em;color:var(--egyptian);text-wrap:balance}
+.prose :is(code,pre){font-family:var(--mono)}
+.prose code{font-size:.86em;background:var(--shell);padding:.12em .3em;border-radius:.25em}
+.prose pre{margin:1.5em 0 0;padding:1em 1.15em;background:var(--shell);border-radius:calc(8 * var(--u));overflow-x:auto;font-size:.84em;line-height:1.55}
+.prose pre code{font-size:1em;padding:0;background:none}
+.prose img{display:block;width:100%;height:auto;border-radius:calc(8 * var(--u))}
+.prose hr{border:0;border-top:max(1px, 1.5 * var(--u)) solid color-mix(in srgb, var(--ink) 30%, var(--field));margin:2.2em 0}
+.prose .scroll{overflow-x:auto;margin-top:1.5em}
+.prose table{border-collapse:collapse;min-width:100%;font-size:.92em;line-height:1.4;font-variant-numeric:tabular-nums}
+.prose :is(th,td){text-align:left;vertical-align:baseline;padding:.6em 1.4em .6em 0;border-bottom:max(1px, 1.5 * var(--u)) solid color-mix(in srgb, var(--ink) 30%, var(--field))}
+.prose :is(th,td):last-child{padding-right:0}
+.prose th{font-weight:700;border-bottom:calc(var(--st) * var(--u)) solid var(--egyptian)}
+.prose :is(th,td):first-child{position:sticky;left:0;background:var(--field)}
+.back{position:relative;justify-self:start;margin:calc(52 * var(--u)) 0 0 calc(var(--m) * var(--u));font-size:var(--read);padding-block:.5em}
+
+/* ---- closing block: the home page's, one size down ---- */
+.contact.short .sc{grid-template-columns:calc(924 * var(--u)) calc(444 * var(--u));grid-template-rows:1fr auto}
+.contact.short h2{font-size:calc(132 * var(--u));padding:calc(120 * var(--u)) 0 0 calc(var(--m) * var(--u))}
+.contact.short h2>span{display:inline}
+.contact.short .ask .lead{margin-top:calc(26 * var(--u))}
+.contact.short .phone{margin-top:calc(147 * var(--u))}
+/* under a note the question stays smaller than the note's own title */
+main:has(>.note)+.short h2{font-size:calc(86 * var(--u))}
+
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .title{--t:112;width:fit-content;background:var(--field) content-box}.about .top .sc{align-content:start}.about .title{padding-block:calc(104 * var(--u)) 0;max-width:none}.index .top .sc{padding-top:calc(96 * var(--u))}.top .lead{max-width:calc(520 * var(--u))}
+  .read .sc{padding-top:calc(64 * var(--u));padding-bottom:calc(80 * var(--u))}
+  .notes{padding-right:calc(92 * var(--u))}.notes a{grid-template-columns:auto auto 1fr;gap:calc(10 * var(--u)) 1.5em;padding:calc(28 * var(--u)) 0}.notes h2{grid-column:1/-1}
+  .list .sc{padding-top:calc(32 * var(--u))}.none{max-width:calc(600 * var(--u))}
+  .note .title{--t:78;max-width:calc(680 * var(--u))}.note .read .sc{padding-left:0}
+  .contact.short .sc{grid-template-columns:100%;grid-template-rows:minmax(calc(256 * var(--u)),auto) 1fr auto}
+  .contact.short h2{font-size:calc(90 * var(--u));padding-top:calc(72 * var(--u))}
+  main:has(>.note)+.short h2{font-size:calc(64 * var(--u))}
+  .contact.short .ask .lead{margin-top:calc(16 * var(--u));max-width:calc(250 * var(--u))}
+  .contact.short .phone{margin:0 calc(39 * var(--u)) 0 calc(350 * var(--u));width:calc(379 * var(--u))}.contact.short .email{font-size:max(1.0625rem, 20 * var(--u))}
+}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){
+  .title{--t:60;width:fit-content;background:var(--field) content-box}.about .top .sc{align-content:start}.about .title{padding-block:calc(78 * var(--u)) 0;max-width:none}.index .top .sc{padding-top:calc(78 * var(--u))}.top .lead{margin-top:calc(10 * var(--u));max-width:calc(232 * var(--u))}
+  .read .sc{padding-top:calc(40 * var(--u));padding-bottom:calc(56 * var(--u))}
+  .notes{padding-right:calc(44 * var(--u))}.notes a{grid-template-columns:auto auto 1fr;gap:calc(8 * var(--u)) 1.25em;padding:calc(20 * var(--u)) 0 calc(22 * var(--u))}.notes h2{grid-column:1/-1}
+  .list .sc{padding-top:calc(16 * var(--u))}.none{max-width:calc(310 * var(--u));padding:calc(28 * var(--u)) 0}
+  .note .title{--t:50;max-width:calc(350 * var(--u))}.note .top .sc{padding:calc(96 * var(--u)) 0 calc(28 * var(--u))}.when{margin-top:calc(14 * var(--u));margin-right:calc(44 * var(--u))}
+  .note .read .sc{padding-left:0}.prose h2{font-size:2em}.prose blockquote{font-size:1.7em}
+  .back{margin-top:calc(28 * var(--u))}
+  .contact.short .sc{grid-template-columns:100%;grid-template-rows:minmax(calc(239 * var(--u)),auto) 1fr auto}
+  .contact.short h2{font-size:calc(60 * var(--u));padding-top:calc(52 * var(--u))}
+  main:has(>.note)+.short h2{font-size:calc(43 * var(--u))}
+  .contact.short .ask .lead{margin-top:calc(10 * var(--u));max-width:calc(210 * var(--u))}
+  .contact.short .phone{margin:0 calc(35 * var(--u))}
+}
+/* VARS */ /* heights and exits of the drawings, from the build */
+.about .top .sc{--H:516}.about .read .sc{--H:800;--exit:900;--He:470;--pb:96}.index .top .sc{--H:440}.written .top .sc{--H:440}.note .top .sc{--H:430}.index .read .sc,.note .read .sc{--H:0;--exit:var(--out)}.contact.short .sc{--H:600}
+@media (min-width:600px) and (max-aspect-ratio:1/1){.about .top .sc{--H:620}.about .read .sc{--H:0;--exit:730;--He:478;--pb:496}.index .top .sc{--H:430}.written .top .sc{--H:472}.note .top .sc{--H:330}.index .read .sc,.note .read .sc{--H:0;--exit:var(--out)}.contact.short .sc{--H:640}}
+@media (max-width:599.98px) and (max-aspect-ratio:1/1),(max-width:560px){.about .top .sc{--H:352}.about .read .sc{--H:0;--exit:371;--He:298;--pb:312}.index .top .sc{--H:282}.written .top .sc{--H:334}.note .top .sc{--H:220}.index .read .sc,.note .read .sc{--H:0;--exit:var(--out)}.contact.short .sc{--H:600}}
+/* the line keeps pace with the reader: its tip stays where the home page's pen stands */
+@supports (animation-timeline:view()) and (animation-range:cover 1px cover 2px){@media screen and (prefers-reduced-motion:no-preference){
+  .read .sc::after{animation-range:cover calc(var(--pen) + var(--H) * var(--u)) cover calc(100% - 100vh + var(--pen) - var(--He,0) * var(--u))}
+  .read .end path{animation:draw linear both;animation-timeline:--sec;stroke-dasharray:1 1.02;animation-range:cover calc(100% - 100vh + var(--pen) - (var(--He) - var(--a)) * var(--u)) cover calc(100% - 100vh + var(--pen) - (var(--He) - var(--b)) * var(--u))}
+  .read .end path.hotf{animation-name:draw,fillin}
+}}
+@media (forced-colors:active){h1,h2{forced-color-adjust:none;color:CanvasText}.title,.short h2{background:none}.ln,.hook,.trolley,.set,.sc::after{display:none}.btn{border:2px solid ButtonText}.past .belt .fact{color:CanvasText;background:none;animation:none}.notes li,.prose :is(th,td){border-color:CanvasText}}

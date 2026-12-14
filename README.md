@@ -12,17 +12,18 @@ Add a Markdown file to `_posts/`, named with the date and a short title:
 _posts/2026-11-10-burgundy-became-blue.md
 ```
 
-Start the file with a title, then write:
+Start the file with a title of seven words or fewer, and a line for the search results if you like. Then write:
 
 ```markdown
 ---
 title: Burgundy became blue
+description: One sentence that says what the note is about.
 ---
 
 Your note goes here.
 ```
 
-Push it, and the note shows up under **Notes** on the site within a minute.
+Without a `description`, the first paragraph is used. Push it, and the note shows up under **Notes** on the site. The first note also adds **Notes** to the menu.
 
 ## Contact details and facts
 
@@ -31,9 +32,8 @@ Email, booking link, company line, LinkedIn and GitHub live in `_config.yml`.
 ## How it's built
 
 - [Jekyll](https://jekyllrb.com), built by GitHub Pages itself. No build step, no plugins.
-- Design "Drawn to scale": one idea per screen, no JavaScript. Design in Figma (t/m website).
-- Styling follows the t/m brand guidelines: Princess Blue `#00539C`, Anise Flower `#F4E3B5`,
-  Bricolage Grotesque for headings, Familjen Grotesk for text and DM Mono for labels.
+- The home page is one line that runs from the headline to the booking button and turns into each idea along the way. It is plain HTML, CSS and inline SVG. No JavaScript.
+- Colours: Egyptian blue `#1034A6`, ink `#0B1746`, stone `#BBCCDB`, mist `#DCE5EC`, shell `#F3F7FA`, and scarlet `#D9230D` for booking. Alumni Sans for headings, Sofia Sans for text.
 - Fonts are self-hosted under the SIL Open Font License, see assets/fonts/OFL.txt.
 - All styles are in `assets/css/style.css`; page layouts are in `_layouts/`, shared pieces in `_includes/`.
 
