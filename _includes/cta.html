@@ -5,6 +5,6 @@
 <div class="ask"><h2 id="h-contact"><span>What’s</span> <span>the job?</span></h2>
 <p class="lead">Tell me, and I’ll say if a crew can do it.</p></div>
 <div class="phone"><svg class="set" viewBox="0 -176 480 186" aria-hidden="true" focusable="false"><path class="m" d="M0 -8C0 -60 10 -96 40 -120C96 -164 170 -176 240 -176C310 -176 384 -164 440 -120C470 -96 480 -60 480 -8C480 4 472 10 460 10L372 10C360 10 354 4 352 -8C350 -36 346 -56 326 -66C300 -78 270 -80 240 -80C210 -80 180 -78 154 -66C134 -56 130 -36 128 -8C126 4 120 10 108 10L20 10C8 10 0 4 0 -8Z"/><path class="t mid" d="M14 -14L114 -14"/><path class="t mid" d="M366 -14L466 -14"/><path class="t mid" d="M112 -132C150 -146 196 -152 240 -152"/></svg><a class="btn" href="{{ site.calendar_url }}">Book a call</a>
-<p class="email">or email <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a></p></div>
+<p class="email">or email <a class="link" href="mailto:{{ site.email }}">{{ site.email | replace: '@', '<wbr>@' }}</a></p></div>
 {% include footer.html %}
 </div></section>

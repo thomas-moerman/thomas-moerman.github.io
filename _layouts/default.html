@@ -12,17 +12,24 @@
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:image" content="{{ '/assets/share.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hand off the whole job. The word job hangs from a crane.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#BBCCDB">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/alumni-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/sofia-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="bar">
-    <a class="logo" href="{{ '/' | relative_url }}" aria-label="t/m, Thomas Moerman, home">t/m</a>
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="t/m, Thomas Moerman, home" translate="no">t/m</a>
     <nav aria-label="Main">
-      {% if site.posts.size > 0 %}<a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' %} aria-current="page"{% elsif page.url contains '/notes/' %} aria-current="true"{% endif %}>Notes</a>
       {% endif %}<a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ site.calendar_url }}">Book a call</a>
     </nav>
