@@ -1,0 +1,20 @@
+---
+import Mark from './Mark.astro';
+import { offers, type Current } from './offers';
+interface Props { current?: Current; action?: boolean }
+const { current, action = true } = Astro.props;
+const inServices = offers.some((o) => o.key === current);
+---
+<header class="site-head"><div class="wrap"><div class="nav">
+  <Mark calm />
+  <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
+  <nav id="main-nav" class="calm" aria-label="Main" data-menu><ul>
+    <li class="svc">
+      <a class="svc-link" href="/#services" aria-current={inServices ? 'true' : undefined}>Services</a>
+      <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-panel" aria-current={inServices ? 'true' : undefined}>Services<span class="slash" aria-hidden="true"></span></button>
+      <div class="svc-panel" id="svc-panel"><p class="svc-label" aria-hidden="true">Services</p><ul aria-label="Services">{offers.map((o) => <li class="svc-item"><a href={o.href} aria-current={current === o.key ? 'page' : undefined}><span class="slash" aria-hidden="true"></span><b>{o.nav}</b></a></li>)}</ul></div>
+    </li>
+    <li><a href="/#how">How it works</a></li>
+    <li><a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a></li>
+  </ul>{action && <a class="btn btn-sm btn-quiet" href="/call/">Book a call</a>}</nav>
+</div></div></header>

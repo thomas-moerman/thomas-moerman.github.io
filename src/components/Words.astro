@@ -1,0 +1,7 @@
+---
+// A headline whose words arrive one after another (the .k-w entrance in site.css).
+interface Props { text: string; step?: number; roll?: string }   // roll: a number word that counts up (figures.js)
+const { text, step = 60, roll } = Astro.props;
+const words = text.split(' ');
+---
+{words.map((w, i) => <Fragment>{i > 0 && ' '}<span class="k-w"><span style={`--d:${i * step}ms`}>{w === roll ? <span class="roll" data-value={w}>{w}</span> : w}</span></span></Fragment>)}

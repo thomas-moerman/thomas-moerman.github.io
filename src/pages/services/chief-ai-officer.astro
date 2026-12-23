@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seam from '../../components/Seam.astro';
+import Words from '../../components/Words.astro';
+---
+<Base title="Chief AI Officer, two days a month · t/m" description="I am your Chief AI Officer for two days a month. Tell me what you need to decide about AI." current="chief-ai-officer">
+<section class="phero" aria-labelledby="h1"><div class="wrap">
+  <div class="pitch calm">
+    <h1 id="h1" class="h1"><Words text="I am your Chief AI Officer." /></h1>
+    <p class="lede k-up" style="--d:220ms">I design and build crews of AI agents. I work with you two days a month.</p>
+    <a class="btn k-up" style="--d:300ms" href="/call/?offer=caio">Pick one decision</a>
+  </div>
+  <Seam lines={1} pull={9} hero />
+</div></section>
+<section aria-labelledby="pair-1"><div class="wrap">
+  <div class="sec-body first">
+<ul class="items pair"><li class="item calm"><h2 id="pair-1" class="h2">A leader for your AI decisions.</h2><p class="big">You get a Chief AI Officer for two days a month.</p></li><li class="item calm"><h2 id="pair-2" class="h2">Do you need one full time?</h2><p class="big">It is for a CEO, an owner or an executive who wants a Chief AI Officer and does not yet need one full time.</p></li></ul>
+  </div>
+</div></section>
+<section aria-labelledby="final-h"><div class="wrap">
+  <Seam lines={3} pull={12} />
+  <div class="sec-body">
+<div class="g close"><div class="stack c-1-7 calm"><h2 id="final-h" class="h2">Which decision comes first?</h2><p class="lede">Tell me what you need to decide about AI. The first step is a <span class="nw">one-hour</span> call.</p></div>
+<div class="c-9-12 calm"><a class="btn" href="/call/?offer=caio">Pick one decision</a></div></div>
+  </div>
+</div></section>
+</Base>

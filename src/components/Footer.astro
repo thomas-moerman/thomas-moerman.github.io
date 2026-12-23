@@ -1,0 +1,15 @@
+---
+import Mark from './Mark.astro';
+import Seam from './Seam.astro';
+interface Props { action?: boolean }
+const { action = true } = Astro.props;
+---
+<footer class="site-foot"><div class="wrap">
+  <Seam lines={0} pull={0} />
+  <div class="foot g">
+    <div class="stack c-1-6 calm"><Mark />
+      <p>Skip the pilot. Within weeks, AI agents are doing real work for one of your teams.</p>{action && <p><a class="btn btn-quiet" href="/call/">Book a call</a></p>}</div>
+    <div class="stack-s c-8-12 calm"><ul><li><a href="/privacy/">Privacy notice</a></li></ul>
+      <p>t/m is run by Thomas Moerman.</p></div>
+  </div>
+</div></footer>

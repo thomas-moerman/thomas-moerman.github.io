@@ -1,0 +1,12 @@
+---
+import Seam from './Seam.astro';
+interface Props { id: string; title: string; lede?: string; anchor?: string }
+const { id, title, lede, anchor } = Astro.props;
+---
+<section id={anchor} aria-labelledby={id}><div class="wrap">
+  <Seam lines={3} pull={12} />
+  <div class="sec-body">
+<div class="g close"><div class="stack c-1-7 calm"><h2 id={id} class="h2">{title}</h2>{lede && <p class="lede">{lede}</p>}</div>
+<div class="c-9-12 calm"><a class="btn" href="/call/">Book a call</a></div></div>
+  </div>
+</div></section>

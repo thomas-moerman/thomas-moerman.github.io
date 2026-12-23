@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Seam from '../components/Seam.astro';
+import Words from '../components/Words.astro';
+import Close from '../components/Close.astro';
+---
+<Base title="Thomas Moerman, founder · t/m" description="Thomas Moerman founded t/m. Its crews of AI agents take on the work of one team at a time." current="about" person>
+<section class="phero" aria-labelledby="h1"><div class="wrap">
+  <div class="pitch calm">
+    <h1 id="h1" class="h1"><Words text="I design and build crews of AI agents." /></h1>
+    <p class="lede k-up" style="--d:220ms">I’m Thomas Moerman, founder of t/m. A crew is a group of AI agents that takes on the work of one team.</p>
+    
+  </div>
+  <Seam lines={2} pull={9} hero />
+</div></section>
+<section aria-labelledby="yes-h"><div class="wrap">
+  
+  <div class="sec-body first">
+<div class="pair">
+<div class="stack calm"><h2 id="yes-h" class="h2">A person says yes first.</h2><p class="big">Before anything is added to your code, sent, published or deleted, a person approves it. That is true of every crew I build. When a check fails, a crew stops until someone has read what went wrong.</p></div>
+<div class="stack calm"><h2 class="h2">Training and experience.</h2><p class="big">I hold an MSc in Artificial Intelligence from the University of Liverpool. I spent years in a sector where nothing counts until it’s checked. I’m CTO of Forenoon, and I’m building blackbelt, which is open source and not released.</p></div>
+</div>
+  </div>
+</div></section>
+<Close id="final-h" title="Which team comes first?" />
+</Base>

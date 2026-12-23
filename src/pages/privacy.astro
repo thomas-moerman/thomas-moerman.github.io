@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Seam from '../components/Seam.astro';
+import Words from '../components/Words.astro';
+---
+<Base title="Privacy notice · t/m" description="What I do with the details you send through the request form, and your rights.">
+<section class="phero" aria-labelledby="h1"><div class="wrap">
+  <div class="pitch calm">
+    <h1 id="h1" class="h1"><Words text="What I do with your details." /></h1>
+    <p class="lede k-up" style="--d:220ms">You send me a request, and I use your details to answer it and to hold a call with you. You can ask to see, correct or delete them.</p>
+    
+  </div>
+  <Seam lines={0} pull={4} hero />
+</div></section>
+<section aria-label="Privacy notice"><div class="wrap"><div class="ledger sec-body">
+<section aria-labelledby="p-who"><h2 id="p-who" class="calm">Who is responsible</h2><div class="stack-s calm"><p>I’m Thomas Moerman. I run t/m.</p></div></section>
+<section aria-labelledby="p-what"><h2 id="p-what" class="calm">What I collect</h2><div class="stack-s calm"><p>This notice covers the request form on this site and the call that follows. The form asks for:</p><ul class='dash'><li>the work you describe</li><li>your name</li><li>your work email</li><li>your company, if you add it</li><li>how you heard about t/m, if you add it</li></ul><p>In your description of the work, leave out other people’s names and anything confidential. I don’t need them.</p></div></section>
+<section aria-labelledby="p-why"><h2 id="p-why" class="calm">Why I use them, and on what basis</h2><div class="stack-s calm"><ul class='dash'><li>To answer your request and hold the call.</li><li>To learn which posts and introductions bring people here, from your answer to “How did you hear about t/m?”.</li><li>To keep the form working and stop abuse, using your IP address for a short time.</li></ul><p>To reply, I need the description of the work, your name and your work email. The other fields are optional.</p></div></section>
+<section aria-labelledby="p-else"><h2 id="p-else" class="calm">Who else handles them</h2><div class="stack-s calm"><p>Cloudflare hosts this site and runs the form’s server.</p></div></section>
+<section aria-labelledby="p-rights"><h2 id="p-rights" class="calm">Your rights</h2><div class="stack-s calm"><p>You can ask me to show you your details, correct them, delete them, limit how I use them, or give them to you in a format you can reuse. You can object to a use that rests on my legitimate interest.</p><p>If you think I have handled your details wrongly, you can complain to the Belgian Data Protection Authority at gegevensbeschermingsautoriteit.be.</p></div></section>
+<p class="muted calm" style="padding-top:var(--s-8);border-top:1px solid var(--c-hair)">Last updated 22 December 2026.</p>
+</div></div></section>
+</Base>

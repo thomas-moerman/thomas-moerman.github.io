@@ -1,53 +1,39 @@
-# t/m · Thomas Moerman
+# t/m
 
-My personal site: what I offer, notes and a bit about me.
+The source of my site: Astro and TypeScript, built for Cloudflare Workers with `@astrojs/cloudflare`.
 
-**Live at [thomas-moerman.github.io](https://thomas-moerman.github.io)**
-
-## Writing a note
-
-Add a Markdown file to `_posts/`, named with the date and a short title:
+## Run it
 
 ```
-_posts/2026-11-10-burgundy-became-blue.md
+npm ci
+npm run dev       # local, with reload
+npm run build     # build into .cloudflare/output/v1/workers/default/assets
+npm run preview   # serve the build locally
+npm run check     # type check
 ```
 
-Start the file with a title of seven words or fewer, and a line for the search results if you like. Then write:
+Needs Node 22.23.4 or newer.
 
-```markdown
----
-title: Burgundy became blue
-description: One sentence that says what the note is about.
----
+## Acceptance tests
 
-Your note goes here.
+Start the dev or preview server (Astro serves on `http://localhost:4321`), then in another shell:
+
+```
+PRIVATE_TERMS_FILE=<file> BASE_URL=http://localhost:4321 node tests/acceptance/run.mjs
 ```
 
-For a picture, put its size in the tag, so the text doesn't jump while it loads:
+`BASE_URL` must be localhost. Two optional variables: `PLAYWRIGHT_MODULE` is the path to a Playwright `index.mjs` (default: the installed `playwright` package) and `CHROME_PATH` is a Chromium binary to use instead of Playwright's own.
 
-```html
-<img src="/assets/notes/crane.png" width="1200" height="800" loading="lazy" alt="What you see in the picture">
-```
+## Layout
 
-Without a `description`, the first paragraph is used. Push it, and the note shows up under **Notes** on the site. The first note also adds **Notes** to the menu.
+- `src/pages/`: one file per page (home, about, call, privacy, security, 404), and `services/` for the Sprint, Chief AI Officer and due diligence pages.
+- `src/layouts/Base.astro`: the head and shell every page shares.
+- `src/components/`: header (with the Services disclosure), footer, mark, seam, words, the close block and the list of offers the header and home share.
+- `src/scripts/`: the WebGL2 ripple field (`field.js`, mounted by `mount.js`), the header and form scripts, and small helpers, plain modules.
+- `src/styles/`: `site.css` (tokens and styles), `ripple.css` (the field's CSS and its fallback), `services.css` (the Services nav, offers and variants).
+- `public/`: the favicon, the Rethink Sans font (SIL Open Font Licence, file included) and the SVGs in `img/`.
+- `tests/acceptance/`: the Playwright acceptance specs and their runner.
 
-## Contact details and facts
+## Not set up yet
 
-Email, booking link, company line, LinkedIn and GitHub live in `_config.yml`.
-
-## How it's built
-
-- [Jekyll](https://jekyllrb.com), built by GitHub Pages itself. No build step, no plugins.
-- The home page is one line that runs from the headline to the booking button and turns into each idea along the way. It is plain HTML, CSS and inline SVG. No JavaScript.
-- Colours: Egyptian blue `#1034A6`, ink `#0B1746`, stone `#BBCCDB`, mist `#DCE5EC`, shell `#F3F7FA`, and scarlet `#D9230D` for booking. Alumni Sans for headings, Sofia Sans for text.
-- Fonts are self-hosted under the SIL Open Font License, see assets/fonts/OFL.txt.
-- `assets/share.png` is the picture people see when they share a link. The page for a wrong address is `404.html`.
-- All styles are in `assets/css/style.css`; page layouts are in `_layouts/`, shared pieces in `_includes/`.
-
-To preview locally without installing Ruby:
-
-```sh
-podman run --rm -p 4000:4000 -v "$PWD":/srv/jekyll:Z docker.io/jekyll/jekyll:4.2.2 jekyll serve
-```
-
-Then open http://localhost:4000.
+The deploy target is Cloudflare Workers. Hosting, DNS and deploys are not set up.

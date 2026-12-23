@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seam from '../../components/Seam.astro';
+import Words from '../../components/Words.astro';
+---
+<Base title="AI due diligence before you invest · t/m" description="Know whether the AI is real before you invest. Tell me which company you are considering." current="due-diligence">
+<section class="phero" aria-labelledby="h1"><div class="wrap">
+  <div class="pitch calm">
+    <h1 id="h1" class="h1"><Words text="Know whether the AI is real." /></h1>
+    <p class="lede k-up" style="--d:220ms">Before you invest, I tell you whether a company’s AI is real.</p>
+    <a class="btn k-up" style="--d:300ms" href="/call/?offer=dd">Pick one company</a>
+  </div>
+  <Seam lines={3} pull={9} hero />
+</div></section>
+<section aria-labelledby="pair-1"><div class="wrap">
+  <div class="sec-body first">
+<ul class="items pair"><li class="item calm"><h2 id="pair-1" class="h2">An answer before you invest.</h2><p class="big">You get my answer on whether the AI is real.</p></li><li class="item calm"><h2 id="pair-2" class="h2">Are you about to invest?</h2><p class="big">It is for a CEO, an owner or an executive about to invest in a company that says its product uses AI.</p></li></ul>
+  </div>
+</div></section>
+<section aria-labelledby="final-h"><div class="wrap">
+  <Seam lines={3} pull={12} />
+  <div class="sec-body">
+<div class="g close"><div class="stack c-1-7 calm"><h2 id="final-h" class="h2">Which company is it?</h2><p class="lede">Tell me which company you are considering. The first step is a <span class="nw">one-hour</span> call.</p></div>
+<div class="c-9-12 calm"><a class="btn" href="/call/?offer=dd">Pick one company</a></div></div>
+  </div>
+</div></section>
+</Base>

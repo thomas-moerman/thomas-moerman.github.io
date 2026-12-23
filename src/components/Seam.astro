@@ -1,0 +1,7 @@
+---
+interface Props { lines: number; pull: number | 'hero'; hero?: boolean }
+const { lines, pull, hero = false } = Astro.props;
+---
+{hero
+  ? <div class="seam" data-seam="drawn" data-lines={lines} data-pull={pull} data-hero data-dur="1600" data-delay="350"><span class="rule"></span></div>
+  : <div class="seam" data-seam="drawn" data-lines={lines} data-pull={pull}><span class="rule"></span></div>}

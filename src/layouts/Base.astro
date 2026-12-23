@@ -1,0 +1,71 @@
+---
+import '../styles/site.css';
+import '../styles/ripple.css';
+import '../styles/services.css';
+import boot from '../scripts/boot.js?raw';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Current } from '../components/offers';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: Current;
+  canonical?: string;
+  action?: boolean; // the header and footer buttons (the call page has none: you are already there)
+  noindex?: boolean;
+  person?: boolean; // adds the founder's Person data (the about page)
+}
+const { title, description, current, canonical, action = true, noindex = false, person = false } = Astro.props;
+const org = { '@type': 'Organization', name: 't/m' };
+const founder = { '@type': 'Person', name: 'Thomas Moerman', url: '/about/' };
+const data: object[] = [{
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 't/m',
+  description: 'Skip the pilot. Within weeks, AI agents are doing real work for one of your teams.',
+  founder, areaServed: ['Belgium', 'European Union'], knowsLanguage: 'en',
+}];
+if (person) data.push({
+  '@context': 'https://schema.org', ...founder, jobTitle: 'Founder',
+  worksFor: [org, { '@type': 'OrganizationRole', roleName: 'CTO', worksFor: { '@type': 'Organization', name: 'Forenoon' } }],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Liverpool' },
+  hasCredential: 'MSc in Artificial Intelligence',
+});
+const ld = JSON.stringify(data.length > 1 ? data : data[0]).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  {canonical && <link rel="canonical" href={canonical}>}
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#EEF1EE">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/RethinkSans-var.ttf" as="font" type="font/ttf" crossorigin>
+  <script is:inline set:html={boot}></script>
+  <script type="application/ld+json" set:html={ld}></script>
+  <slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<div class="field" id="field"></div>
+<Header current={current} action={action} />
+<main id="main">
+<slot />
+</main>
+<Footer action={action} />
+</div>
+<script>
+  import '../scripts/nav.js';
+  import '../scripts/field.js';
+  import '../scripts/mount.js';
+</script>
+<slot name="scripts" />
+</body>
+</html>

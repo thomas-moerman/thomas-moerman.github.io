@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seam from '../../components/Seam.astro';
+import Words from '../../components/Words.astro';
+---
+<Base title="AI Sprint, 15 working days · t/m" description="One team’s work, 15 working days, a crew of AI agents doing real work in cloud accounts you own." current="sprint">
+<section class="phero" aria-labelledby="h1"><div class="wrap">
+  <div class="pitch calm">
+    <h1 id="h1" class="h1" data-fig="s15"><Words text="A crew in 15 working days." roll="15" /></h1>
+    <p class="lede k-up" style="--d:220ms">You pick one team. A crew of AI agents takes on its work, in cloud accounts you own.</p>
+    <a class="btn k-up" style="--d:300ms" href="/call/">Book a call</a>
+  </div>
+  <Seam lines={2} pull={9} hero />
+</div></section>
+<section aria-labelledby="get-h"><div class="wrap">
+  <div class="sec-body first">
+<div class="g"><h2 id="get-h" class="h2 c-1-5 calm">At the end, a working crew.</h2>
+<ul class="deliver c-7-12">
+  <li class="calm"><p class="big">A crew of AI agents, working alongside your team.</p></li>
+  <li class="calm"><p class="big">A one-page security sheet for that crew.</p></li>
+</ul></div>
+  </div>
+</div></section>
+<section aria-labelledby="how-h"><div class="wrap">
+  <Seam lines={0} pull={4} />
+  <div class="sec-body">
+<div class="g"><h2 id="how-h" class="h2 c-1-5 calm">From one call to real work.</h2>
+<div class="c-7-12">
+<div class="run run-v" data-run><span class="run-rule" aria-hidden="true"></span><span class="run-head" aria-hidden="true"></span>
+<ol>
+<li class="calm"><span class="mk" aria-hidden="true"></span><p>You pick one team, then describe its work to me on a <span class="nw">one-hour</span> call.</p></li>
+<li class="calm"><span class="mk" aria-hidden="true"></span><p>The crew gets a security sheet. It is one page long.</p></li>
+<li class="calm"><span class="mk" aria-hidden="true"></span><p>The work is real, on your team’s real work, in cloud accounts you own, such as your Azure, AWS or Google account. If you have none, I set one up in your name. Each crew checks its own work. When a check fails, the crew stops until someone has read what went wrong.</p></li>
+</ol></div>
+<p class="stopline calm">In every crew I build, a person approves before anything is added to your code, sent, published or deleted.</p>
+</div></div>
+  </div>
+</div></section>
+<section aria-labelledby="who-h"><div class="wrap">
+  <Seam lines={1} pull={0} />
+  <div class="sec-body">
+<div class="g"><h2 id="who-h" class="h2 c-1-5 calm">Is the Sprint for you?</h2>
+<div class="c-7-12 calm"><p class="big">It is for a CEO, an owner or an executive with a team that needs more capacity than it has. At the end, a crew of AI agents is doing real work alongside that team.</p></div></div>
+  </div>
+</div></section>
+<section aria-labelledby="final-h"><div class="wrap">
+  <Seam lines={3} pull={12} />
+  <div class="sec-body">
+<div class="g close"><div class="stack c-1-7 calm"><h2 id="final-h" class="h2">Which team needs it first?</h2><p class="lede">Tell me about that team’s work. The first step is a <span class="nw">one-hour</span> call.</p></div>
+<div class="c-9-12 calm"><a class="btn" href="/call/">Book a call</a></div></div>
+  </div>
+</div></section>
+<Fragment slot="scripts"><script>
+  import '../../scripts/run.js';
+  import '../../scripts/figures.js';
+  window.tmFigures([180]);   // the "15" is the fourth word: it counts up as that word rises
+</script></Fragment>
+</Base>

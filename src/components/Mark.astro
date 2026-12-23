@@ -1,0 +1,5 @@
+---
+interface Props { calm?: boolean }
+const { calm = false } = Astro.props;
+---
+<a class:list={['mark', { calm }]} href="/" aria-label="t/m, home"><b>t<i>/</i>m</b></a>
