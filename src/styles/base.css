@@ -1,0 +1,442 @@
+/* daisy: shared layout, type and the petal system. Colours and faces come from the theme block
+   (theme.css) loaded before this file. Type: a 1.25 scale from 16 px. Spacing: a 4 px grid. */
+:root {
+  --t-0: 1rem; --t-1: 1.25rem; --t-2: 1.563rem; --t-3: 1.953rem; --t-4: 2.441rem; --t-5: 3.052rem; --t-6: 3.815rem; --t-7: 4.768rem; --t-8: 5.96rem; --t-9: 7.451rem;
+  --t-s: 0.875rem;   /* the one step below body: labels and captions only */
+  --w-label: 500;    /* names, links, buttons: ink and a half step of weight, never bold */
+  --w-2: 500;        /* text in a quieter colour: never lighter than this */
+  --t-h3: var(--t-2);
+  /* 20vw only bites when the visitor doubles the text size on a phone: no word breaks in the middle */
+  --t-display: min(clamp(var(--t-6), 1.6rem + 5.2vw, var(--t-8)), 20vw);
+  --t-num: min(var(--t-5), 14.5vw);   /* figures and days on a phone: 49, and never larger than the headline, which is 14.5vw there */
+  /* Five levels under the headline: statement, page heading and figures 61, section head 49, lead offer 39, item title 25, lead text 20. */
+  --t-say: clamp(var(--t-4), 1.84rem + 2.5vw, var(--t-6));
+  --t-h1: min(var(--t-6), 14.5vw);
+  --t-h2: clamp(var(--t-4), 1rem + 2.6vw, var(--t-5));
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-6: 1.5rem; --s-8: 2rem; --s-10: 2.5rem; --s-12: 3rem; --s-16: 4rem; --s-20: 5rem; --s-24: 6rem; --s-32: 8rem;
+  --gutter: max(min(clamp(1.25rem, 4vw, 3.5rem), 6.25vw), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --col: 90rem;
+  --radius-ctl: 999px;
+  --radius-panel: 1.25rem;
+  --head-h: 4.5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Three distances between sections: inside the band 72 to 120, the default 96 to 144, before the story and the close 112 to 176 */
+  --sec-s: clamp(4.5rem, 3.19rem + 5.4vw, 7.5rem); --sec: clamp(6rem, 4.69rem + 5.4vw, 9rem); --sec-l: clamp(7rem, 5.25rem + 7.2vw, 11rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; background: var(--c-ground); scroll-padding-top: var(--head-h); scrollbar-color: var(--c-hair-strong) var(--c-ground); accent-color: var(--c-heart); caret-color: var(--c-heart-ink); }
+::selection { background: var(--c-heart); color: var(--c-on-heart); }
+body { margin: 0; overflow-x: clip; color: var(--c-ink); font: 400 var(--t-0)/1.55 var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, ul, ol, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p, li, figcaption { text-wrap: pretty; overflow-wrap: break-word; }
+.stat figcaption, .note, .offer-value, .chapter p:not(.day), .deliver p { text-wrap: balance; }   /* two short lines: even, never one full line and two words */
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+svg, canvas, img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }   /* component display rules never override hidden */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--s-4); top: 0; transform: translateY(calc(-100% - 2px)); z-index: 60; background: var(--c-ink); color: var(--c-ground); padding: var(--s-3) var(--s-4); border-radius: var(--radius-ctl); }
+.skip:focus { top: var(--s-4); transform: none; }   /* hidden by its own height, however large the text */
+
+/* Back to front: the page's ground (html), a band's own ground (-2), the petals (-1), the content. So body has no ground
+   of its own, and nothing between it and a band may start a stacking context. */
+.field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--col)); margin-inline: auto; }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: min(clamp(1rem, 2vw, 2rem), 4.2vw); row-gap: var(--s-6); }
+.g > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 56em) {
+  .c-1-5 { grid-column: 1 / 6; } .c-1-6 { grid-column: 1 / 7; } .c-1-7 { grid-column: 1 / 8; } .c-7-12 { grid-column: 7 / 13; } .c-6-12 { grid-column: 6 / 13; } .c-8-12 { grid-column: 8 / 13; } .c-9-12 { grid-column: 9 / 13; }
+}
+
+/* Type */
+.display { font: var(--display-weight) var(--t-display)/0.96 var(--font-display); letter-spacing: var(--display-track); }
+.h1 { font: var(--display-weight) var(--t-h1)/1 var(--font-display); letter-spacing: var(--display-track); }
+.h2 { font: var(--display-weight) var(--t-h2)/1.04 var(--font-display); letter-spacing: var(--h2-track); }
+.h3 { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--h3-track); }
+.say { font: var(--display-weight) var(--t-say)/1.04 var(--font-display); letter-spacing: var(--h2-track); }   /* a statement: each sentence its own line, one style, one colour */
+.say span { display: block; text-wrap: balance; }
+.lede, .big { font-size: var(--t-1); line-height: 1.45; max-width: 36rem; }
+.lede { color: var(--c-ink-2); }
+.muted { color: var(--c-ink-2); }
+.nb { white-space: nowrap; }
+.stack > * + * { margin-top: var(--s-6); }
+.sec { padding-block: var(--sec) 0; }
+/* The one band: the crew at work stands on its own ground, edge to edge. Its edge is the break, so nothing in it has a frame. */
+.band { position: relative; padding-block: var(--sec-s); --c-ground: var(--c-panel); }
+.band::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--c-panel); }
+
+/* Header */
+.site-head { position: sticky; top: 0; z-index: 40; height: var(--head-h); display: flex; align-items: center; background: var(--c-ground); }
+.site-head::after { content: ""; position: absolute; inset: 100% 0 auto; height: clamp(1rem, 2.5vw, 2rem); background: linear-gradient(to bottom, var(--c-ground), transparent); pointer-events: none; }   /* the page dissolves below the bar, never inside it: no slivers of cut letters beside the links */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: min(var(--s-6), 3vw); }
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 600; font-size: 1.375rem; letter-spacing: -0.035em; min-height: 44px; }
+.logo svg { --d: min(1.75rem, 9vw); width: var(--d); height: var(--d); flex: none; transition: transform 240ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .logo:hover svg { transform: rotate(30deg); } }
+.mark .pt { fill: none; stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mark .ht { fill: var(--c-heart); }
+#main-nav { display: flex; align-items: center; gap: var(--s-8); }
+#main-nav ul { display: flex; gap: var(--s-6); }
+#main-nav ul a { text-decoration: none; color: var(--c-ink-2); padding-block: 0.5rem; transition: color 160ms ease; }
+#main-nav ul a[aria-current] { color: var(--c-ink); }
+@media (hover: hover) and (pointer: fine) { #main-nav ul a:hover { color: var(--c-ink); } }   /* no sticky hover after a tap */
+.menu { display: none; }
+
+/* Buttons. One petal mark inside: it blooms on hover and lets petals go into the field on press. */
+.btn { position: relative; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3.25rem; padding: 0 1.5rem 0 1.125rem; border-radius: var(--radius-ctl);
+  background: var(--c-btn); color: var(--c-btn-text); text-decoration: none; font-weight: var(--w-label); letter-spacing: 0; border: 0; cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled, .demo-ctl button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn .bm { width: 1.25rem; height: 1.25rem; flex: none; overflow: visible; }
+.btn .bm .p { fill: currentColor; transform-box: view-box; transform-origin: 0 0; transform: rotate(var(--a)) translateY(-1px) scale(0.72); transition: transform 240ms var(--ease-out); }
+.btn .bm .h { fill: var(--c-heart); transition: transform 240ms var(--ease-out); transform-box: fill-box; transform-origin: center; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .bm .p { transform: rotate(calc(var(--a) + 22.5deg)) translateY(-1.6px) scale(1); }
+  .btn:hover .bm .h { transform: scale(1.15); }
+  .btn:hover { background: var(--c-btn-hover); }
+}
+.btn-quiet { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-ink); min-height: 2.75rem; padding: 0 1.125rem 0 0.875rem; }
+@media (hover: hover) and (pointer: fine) { .btn-quiet:hover { background: var(--c-quiet-hover); } }
+button, .btn, .menu, .link, .logo, #main-nav a { touch-action: manipulation; }
+button, .btn, .menu { user-select: none; -webkit-user-select: none; }   /* a long press on a control never selects its label */
+.link { font-weight: var(--w-label); text-underline-offset: 0.3em; display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Petal icons: one shape, used everywhere */
+.pi { width: 1.5rem; height: 1.5rem; flex: none; overflow: visible; }
+.pi .p { fill: none; stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 200ms ease, transform 240ms var(--ease-out); transform-box: view-box; transform-origin: 0 0; }
+.pi .p.on { fill: var(--c-ink); }
+.pi .h { fill: var(--c-heart); }
+
+/* Petal spinner (loading): eight petals light in turn */
+.spin { width: 1.125rem; height: 1.125rem; flex: none; }
+.spin .p { fill: currentColor; opacity: 0.18; }
+@media (prefers-reduced-motion: no-preference) { .spin .p { animation: spin-p 960ms linear infinite; animation-delay: calc(var(--i) * 120ms - 960ms); } }
+@keyframes spin-p { 0% { opacity: 1; } 70%, 100% { opacity: 0.18; } }
+
+/* Hero */
+.hero { min-height: calc(100svh - var(--head-h)); display: flex; align-items: center; padding-block: var(--s-8) var(--s-16); }
+.hero .g { align-items: center; row-gap: var(--s-8); }
+.pitch > * + * { margin-top: var(--s-6); }
+.pitch .btn { margin-top: var(--s-8); }
+.bloom { position: relative; aspect-ratio: 1; width: 100%; max-width: 38rem; margin-inline: auto; }
+.bloom svg.poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bloom figcaption { text-wrap: balance; position: absolute; left: 50%; top: 100%; margin-top: var(--s-2); transform: translateX(-50%); width: max-content; max-width: 100%; text-align: center; color: var(--c-ink-2); font-size: var(--t-s); line-height: 1.45; }
+
+.poster .pt { fill: none; stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+.poster .pd { fill: var(--c-heart); }
+
+/* Results: what the figures are is said first, then three figures, each with its explanation right under it. Hairlines part
+   them: beside each other from 56em, under each other before that. */
+.figs { display: grid; margin-top: var(--s-12); }
+.stat + .stat { border-top: 1px solid var(--c-hair); margin-top: var(--s-8); padding-top: var(--s-8); }
+@media (min-width: 56em) {
+  .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-8); }
+  .stat + .stat { border-top: 0; border-left: 1px solid var(--c-hair); margin-top: 0; padding: 0 0 0 var(--s-8); }
+}
+.stat .n { font: var(--display-weight) var(--t-num)/1 var(--font-display); letter-spacing: var(--display-track); font-variant-numeric: tabular-nums lining-nums; display: flex; align-items: baseline; gap: 0.15em; }
+@media (min-width: 40em) { .stat .n { font-size: var(--t-6); } }
+.stat .u { font-size: var(--t-1); letter-spacing: 0; font-family: var(--font); font-weight: var(--w-label); }
+.stat figcaption { margin-top: var(--s-4); display: grid; gap: var(--s-3); max-width: 24rem; font-size: var(--t-1); line-height: 1.45; }
+.stat .src { color: var(--c-mute); font-size: var(--t-0); }
+.note { margin-top: var(--s-4); color: var(--c-ink-2); font-size: var(--t-1); line-height: 1.45; }
+
+/* Offers: the Sprint leads, the other three are rows parted by hairlines. The whole row is the link: its name is underlined
+   at rest, and its ground steps up under the pointer or the finger. The row you were sent to keeps that ground. */
+.offers { margin-top: var(--s-10); }
+.offer { position: relative; display: grid; align-content: center; gap: var(--s-1) var(--s-6); min-height: 5.5rem; padding-block: var(--s-4); scroll-margin-top: var(--s-8); transition: background-color 160ms ease, box-shadow 160ms ease; }
+.offer + .offer { border-top: 1px solid var(--c-hair); }
+.offer:first-child { padding-block: var(--s-6) var(--s-10); gap: var(--s-3); }
+.offer:first-child .h3 { font-size: min(var(--t-3), 9vw); line-height: 1.1; }
+@media (min-width: 56em) { .offer:first-child .h3 { font-size: var(--t-4); } }
+.offer:active, .offer:target { background: var(--c-panel); box-shadow: -1rem 0 0 var(--c-panel), 1rem 0 0 var(--c-panel); }
+.offer-head { display: flex; align-items: center; gap: var(--s-4); }
+.offer-head a { text-decoration-color: var(--c-mute); }
+.offer-head .nb { display: inline-block; text-decoration: inherit; }   /* one box, so it can travel to the Sprint page; a link's line does not run into such a box by itself */
+.offer-head a::after { content: ""; position: absolute; inset: 0; }
+.offer-value { color: var(--c-ink-2); font-size: var(--t-1); line-height: 1.45; padding-left: calc(1.5rem + var(--s-4)); }
+@media (min-width: 72em) {
+  .offer:not(:first-child) { grid-template-columns: 21rem minmax(0, 1fr); align-items: center; }
+  .offer:not(:first-child) .offer-value { padding-left: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .offer:hover { background: var(--c-panel); box-shadow: -1rem 0 0 var(--c-panel), 1rem 0 0 var(--c-panel); }
+  .offer:hover a { text-decoration-color: currentColor; }
+}
+
+/* The 15-working-day story. Without script or with reduced motion: a plain list of stops beside the full daisy.
+   With motion: the section is tall, its panel pins, scrolling walks the days and adds petals. */
+.story-pin { display: grid; gap: var(--s-10); align-items: center; margin-top: var(--s-12); }
+@media (min-width: 56em) { .story-pin { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.story-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 34rem; margin-inline: auto; }
+.story-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story-art .sp { fill: none; stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; transform-box: view-box; transform-origin: 0 0; }
+.story-art .sh { fill: var(--c-heart); }
+.chapters { display: grid; gap: var(--s-8); }
+.chapter .day { display: flex; align-items: baseline; gap: 0.5rem; color: var(--c-ink-2); }
+.chapter .day b { font: var(--display-weight) var(--t-num)/1 var(--font-display); color: var(--c-ink); letter-spacing: var(--display-track); }
+.chapter h3 { margin-top: var(--s-2); }
+.chapter p { margin-top: var(--s-2); color: var(--c-ink-2); max-width: 30rem; }
+.story { padding-top: var(--sec-l); }
+.js-motion .story.pinned { height: 240vh; padding-top: 0; margin-top: var(--sec-l); }   /* the space above is outside, so "How it works" lands on the pinned panel, whole */
+.js-motion .story.pinned .story-stage { position: sticky; top: var(--head-h); height: calc(100svh - var(--head-h)); display: grid; align-content: center; }
+.js-motion .story.pinned .story-pin { margin-top: var(--s-8); }
+.js-motion .story.pinned .chapters { display: grid; grid-template-areas: "c"; }
+/* one leaves quickly, the next arrives over its last moments, in the direction of the scroll; never two texts at once */
+.js-motion .story.pinned .chapter { grid-area: c; opacity: 0; transform: translateY(12px); transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out); }
+.js-motion .story.pinned .chapter.past { transform: translateY(-12px); }
+.js-motion .story.pinned .chapter.on { opacity: 1; transform: none; transition: opacity 360ms var(--ease-out) 90ms, transform 360ms var(--ease-out) 90ms; }
+.js-motion .story.pinned .counter { display: flex; }
+.counter { display: none; align-items: baseline; gap: 0.6rem; color: var(--c-ink-2); margin-bottom: var(--s-6); }
+.counter .num { font: var(--display-weight) var(--t-num)/0.9 var(--font-display); color: var(--c-ink); letter-spacing: var(--display-track); font-variant-numeric: tabular-nums lining-nums; }
+@media (min-width: 40em) { .counter .num { font-size: var(--t-6); } }
+@media (min-width: 56em) { .counter .num { font-size: var(--t-display); } }   /* as large as the page's headline at every width, never larger */
+.counter .lbl { font-size: var(--t-1); transition: opacity 200ms var(--ease-out) 120ms; }
+.counter .lbl.off { opacity: 0; transition: opacity 90ms var(--ease-out); }
+.js-motion .story.pinned .chapter .day { display: none; }
+.story-rail { display: none; }
+.js-motion .story.pinned .story-rail { display: block; height: 2px; background: var(--c-hair); margin-top: var(--s-8); max-width: 30rem; position: relative; overflow: hidden; border-radius: 2px; transition: opacity 200ms var(--ease-out); }
+.js-motion .story.pinned .story-rail.done { opacity: 0; }   /* the story is told: a full line would leave with it as a bar nothing else on the page looks like */
+.story-rail i { position: absolute; inset: 0; background: var(--c-ink); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* The crew demonstration: a state surface, not a chat log */
+.band .big { margin-top: var(--s-6); }
+.demo { margin-top: var(--s-12); display: flex; flex-direction: column; gap: var(--s-8); }
+/* Wide: two rows under the bar. The task stands beside the crew, the steps beside the card, so both columns end together. */
+@media (min-width: 64em) {
+  .demo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-12); align-content: start; }
+  .demo-top { grid-column: 1 / -1; }
+  .demo-main { display: contents; }
+  .demo-pick { grid-area: 2 / 1; align-self: center; }
+  .crew-now { grid-area: 2 / 2; }
+  .demo .steps { grid-area: 3 / 1; margin-top: 0; }
+  .crew-side { grid-area: 3 / 2; }
+}
+/* Narrow: the panel has its final height from the start (reserve() in demo.js) and the card stands at its foot, so the card
+   grows upwards and nothing under the panel ever moves. */
+@media (max-width: 63.99em) { .demo .crew-side { margin-top: auto; } }
+/* From the start of the run the card rides the lower edge of the window while the steps pass: the incoming message first,
+   then the reply in its place, then the whole question, buttons included. Before that it covers nothing. What the checker
+   found is on the card, so nothing you need for your yes lies behind it. Not on windows too short for it. */
+@media (max-width: 63.99em) and (min-height: 38em) {
+  .js-motion .demo:not([data-s="idle"]) .crew-side { position: sticky; bottom: 0; }
+  .js .crew-side { position: relative; z-index: 2; gap: var(--s-4); background: var(--c-ground); padding-block: var(--s-4) max(var(--s-4), env(safe-area-inset-bottom, 0px)); }
+  /* steps dissolve above the card, as they do below the header; settled, the fade lies in the room under the last step */
+  .js .crew-side::before { content: ""; position: absolute; inset: auto 0 100%; height: 1.5rem; background: linear-gradient(to top, var(--c-ground), transparent); pointer-events: none; }
+}
+.demo-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); padding-bottom: var(--s-6); border-bottom: 1px solid var(--c-hair); }
+.demo-label { display: inline-flex; align-items: center; gap: 0.75rem; flex: 1 1 12rem; }
+@media (max-width: 55.99em) { .demo-label { flex-direction: column; align-items: flex-start; } }
+.demo-label .tag { border: 1px solid var(--c-ink); border-radius: var(--radius-ctl); padding: 0.125rem 0.625rem; font-size: var(--t-s); font-weight: var(--w-label); color: var(--c-ink); }
+.demo-top p { color: var(--c-ink-2); }
+/* Stop and Run it again share one place at one size: the change between them moves nothing (it pushed a phone page down 56 px) */
+.demo-ctl { display: grid; }
+.demo-ctl button { grid-area: 1 / 1; }
+.demo-ctl button[hidden] { display: block !important; visibility: hidden; }
+.demo-ctl button { min-height: 2.75rem; padding: 0 1rem; border-radius: var(--radius-ctl); background: transparent; border: 1px solid var(--c-hair-strong); cursor: pointer; transition: background-color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .demo-ctl button:hover { background: var(--c-quiet-hover); } }
+/* The task switch: one trough, three equal parts, the chosen one lifted. It stands above the task it names. */
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr)); gap: var(--s-1); max-width: 28rem; padding: var(--s-1); margin-bottom: var(--s-6); border-radius: 1.75rem; background: var(--c-trough); }
+.tasks button { min-height: 2.75rem; padding: 0 var(--s-2); border-radius: var(--radius-ctl); border: 1px solid transparent; background: transparent; color: var(--c-ink-2); font-weight: var(--w-2); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.tasks button[aria-pressed="true"] { background: var(--c-ask); border-color: var(--c-mute); color: var(--c-ink); font-weight: var(--w-label); }
+.tasks button:active { background: var(--c-quiet-hover); }
+@media (hover: hover) and (pointer: fine) { .tasks button:hover { color: var(--c-ink); } }
+.demo-task { color: var(--c-ink-2); }
+.demo-task b { display: block; color: var(--c-ink); font-size: var(--t-1); font-weight: var(--w-label); margin-top: var(--s-1); }
+.steps { margin-top: var(--s-6); display: grid; gap: 0; align-content: start; }   /* the room kept for later results stays at the end, never between the steps */
+.step { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.25rem var(--s-3); padding-block: var(--s-3); border-top: 1px solid var(--c-hair); }
+.step .ico { grid-row: span 2; padding-top: 0.15rem; display: grid; place-items: start center; }
+.step .who { font-weight: var(--w-label); }
+.step .what { color: var(--c-ink-2); }
+.step .st { font-size: var(--t-s); font-weight: var(--w-label); color: var(--c-mute); display: inline-flex; gap: 0.375rem; align-items: center; margin-left: 0.5rem; }
+.step .res { grid-column: 2; color: var(--c-ink-2); }
+.step .res b { color: var(--c-ink); font-weight: var(--w-label); }
+.step[data-s="wait"] .who, .step[data-s="wait"] .what { color: var(--c-mute); }
+.step[data-s="wait"] .ico { opacity: 0.45; }
+.step[data-s="wait"] .res { display: none; }
+.step[data-s="run"] .res, .step .res:empty { display: none; }
+.step .flag { display: inline-block; border: 1px solid var(--c-ink); border-radius: var(--radius-ctl); padding: 0 0.5rem; font-size: var(--t-s); font-weight: var(--w-label); margin-right: 0.25rem; }
+.js-motion .demo:not([data-s="idle"]) .step[data-s="done"] .res { transition: opacity 280ms var(--ease-out); @starting-style { opacity: 0; } }
+.js-motion .demo:not([data-s="idle"]) .step[data-s="done"] .ico svg { transition: opacity 240ms var(--ease-out), scale 240ms var(--ease-out); @starting-style { opacity: 0; scale: 0.8; } }
+.crew-side { display: grid; gap: var(--s-6); align-content: start; }
+.crew-now { display: flex; align-items: center; gap: var(--s-6); }   /* the crew and its state in words, read as one */
+.crewmap { width: 8rem; flex: none; aspect-ratio: 1; position: relative; }
+.crewmap svg { width: 100%; height: 100%; overflow: visible; }
+.crewmap .p { fill: none; stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 300ms ease, opacity 300ms ease, scale 480ms var(--ease-out); transform-box: view-box; transform-origin: 0 0; scale: 0.86; }
+.crewmap .p[data-s="wait"] { opacity: 0.35; scale: 0.72; }
+.crewmap .p[data-s="run"] { fill: var(--c-ink); opacity: 0.35; }
+.crewmap .p[data-s="done"] { fill: var(--c-ink); }
+/* the crew holds half open while it waits; your yes opens it, petal after petal, from the heart outward: 500 ms in all.
+   A yellow light (.lt) runs ahead of each opening petal on the same delays (light() in demo.js) */
+.crewmap .lt { fill: var(--c-heart); opacity: 0; transform-box: view-box; transform-origin: 0 0; }
+.crewmap[data-s="sent"] .p { scale: 1; transition-duration: 300ms, 300ms, 320ms; }
+.crewmap[data-s="sent"] .p:nth-of-type(2) { transition-delay: 0ms, 0ms, 60ms; }
+.crewmap[data-s="sent"] .p:nth-of-type(3) { transition-delay: 0ms, 0ms, 110ms; }
+.crewmap[data-s="sent"] .p:nth-of-type(4) { transition-delay: 0ms, 0ms, 150ms; }
+.crewmap[data-s="sent"] .p:nth-of-type(5) { transition-delay: 0ms, 0ms, 180ms; }
+.crewmap .h { fill: var(--c-panel); stroke: var(--c-ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 300ms ease, scale 480ms var(--ease-out); transform-box: view-box; transform-origin: 0 0; }
+.crewmap[data-s="ask"] .h, .crewmap[data-s="sent"] .h { fill: var(--c-heart); }
+.crewmap[data-s="ask"] .h { scale: 1.12; }
+.crewmap .you { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--t-s); font-weight: var(--w-label); pointer-events: none; }
+.crew-state { font-size: var(--t-1); line-height: 1.3; font-weight: var(--w-label); }
+.ask { border-radius: calc(var(--radius-panel) - 0.5rem); box-shadow: 0 0 0 1px var(--c-ink); padding: var(--s-6); display: grid; gap: var(--s-4); background: var(--c-ask); }
+.ask h3 { font: var(--w-label) var(--t-1)/1.3 var(--font); }
+/* one frame, the card's. The message is plain text in it; a hairline parts what the crew wrote from what the checker found and what it asks */
+.msg .lbl { color: var(--c-mute); font-size: var(--t-s); font-weight: var(--w-label); }
+.msg blockquote { margin-top: var(--s-1); color: var(--c-ink-2); }
+.msg blockquote p + p { margin-top: var(--s-2); }
+.msg blockquote p:empty { display: none; }
+.msg .rest { visibility: hidden; }   /* still to be written: it takes its room, so no written word changes line */
+.ask .find { border-top: 1px solid var(--c-hair); padding-top: var(--s-4); color: var(--c-ink-2); }
+.ask .q { font-weight: var(--w-label); }
+.ask .acts { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.ask .acts .btn { min-height: 2.75rem; padding-block: var(--s-2); text-align: center; }
+@media (max-width: 39.99em) {   /* the whole question has to fit one small window (592 px under the header at 390x664) */
+  .ask { padding: var(--s-4); gap: var(--s-3); }
+  .ask .find { padding-top: var(--s-3); }
+  .ask .acts .btn { width: 100%; justify-content: center; }   /* "Approve reply and hold payment" fills the row: two full rows instead of a ragged pair */
+}
+.js-motion .demo .ask { transition: box-shadow 300ms ease; }   /* only the colour of a 1 px edge: yellow while it asks, quiet once you answered */
+.demo[data-s="sent"] .ask { box-shadow: 0 0 0 1px var(--c-hair-strong); }   /* the draft you approved stays; it asks for nothing any more */
+.js-motion .outcome > *, .js-motion .ask > :not(.msg-out), .js-motion .msg-out .lbl { transition: opacity 280ms var(--ease-out); @starting-style { opacity: 0; } }
+.demo[data-s="run"] .ask, .demo[data-s="idle"] .ask, .demo[data-s="stopped"] .ask { box-shadow: 0 0 0 1px var(--c-hair-strong); }   /* the yellow edge is the ask's alone */
+
+.outcome { font-weight: var(--w-label); display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+.outcome > span:not(.fine) { text-wrap: balance; }   /* never one word on the second line; the line that counts down stays as it is */
+.outcome button { min-height: 2.75rem; padding: 0 1rem; border-radius: var(--radius-ctl); background: transparent; border: 1px solid var(--c-ink); cursor: pointer; }
+.outcome .fine { font-weight: var(--w-2); color: var(--c-ink-2); width: 100%; }
+/* Where it runs: one line across the foot of the band, its text on the edge of the card above it */
+.cloud { margin-top: var(--s-12); border-top: 1px solid var(--c-hair); padding-top: var(--s-6); align-items: baseline; row-gap: var(--s-2); }
+.cloud p { color: var(--c-ink-2); }
+
+/* Who, close, footer */
+.close-band { padding-block: var(--sec-l) var(--sec); }
+.close { align-items: start; row-gap: var(--s-8); }
+.close .lede { margin-top: var(--s-4); }
+.site-foot { padding-block: var(--s-16) var(--s-12); border-top: 1px solid var(--c-hair); margin-top: var(--sec); }
+main:has(.close-band) + .site-foot { margin-top: 0; }   /* the close brings its own air: one gap, not two */
+.foot { row-gap: var(--s-6); align-items: center; }
+.foot ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-4); }
+@media (min-width: 40em) { .foot ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-8); } }
+.foot p, .foot nav a { color: var(--c-ink-2); }
+.foot nav a { text-decoration-color: var(--c-mute); }
+@media (hover: hover) and (pointer: fine) { .foot nav a[href]:hover { color: var(--c-ink); text-decoration-color: currentColor; } }
+
+/* Sprint page */
+.phero { padding-block: var(--s-16) var(--s-8); min-height: calc(88svh - var(--head-h)); display: flex; align-items: center; }
+.phero .g { align-items: center; row-gap: var(--s-8); }
+.phero .lede { margin-top: var(--s-6); }   /* the call page has no .pitch: its lead sat against the headline */
+.deliver { display: grid; gap: var(--s-6); }
+.deliver li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-3); align-items: start; padding-top: var(--s-6); border-top: 1px solid var(--c-hair); }
+.run { display: grid; gap: 0; counter-reset: run; }
+.run li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-6); border-top: 1px solid var(--c-hair); }
+.run li > p { font-size: var(--t-1); line-height: 1.45; max-width: 34rem; }
+.run li .when { font-size: var(--t-0); line-height: 1.8125; font-weight: var(--w-label); }   /* 29 px, the text's own line: label, text and petal share one first line */
+@media (max-width: 55.99em) { .run li > p:last-child { grid-column: 2; } .run li { row-gap: 0; } }
+@media (min-width: 56em) { .run li { grid-template-columns: 2rem 10.5rem minmax(0, 1fr); } }
+.run li .pi .p { transition: fill 400ms ease; }
+.stopline { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--c-hair); max-width: 36rem; color: var(--c-ink-2); }
+
+/* The phone menu: two petals that cross into a close mark; the panel blooms open from the button */
+@media (max-width: 55.99em) {
+  /* Doubled text on a small phone: once the window is narrower than 12 of its own rem, --room is 0 and the petals in Menu
+     go; the word stays. A media query would not do: it does not see a text size set on the page. */
+  .menu { --room: max(0px, (100vw - 12rem) * 99); display: inline-flex; align-items: center; gap: min(0.5rem, var(--room)); flex: none; min-height: 44px; padding: 0 min(0.875rem, 4.5vw); border-radius: var(--radius-ctl); border: 1px solid var(--c-ink); background: transparent; cursor: pointer; z-index: 2; }
+  .menu svg { width: min(1.25rem, var(--room)); height: min(1.25rem, var(--room)); flex: none; overflow: visible; }
+  .menu .mp { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; transition: transform 320ms var(--ease-in-out); transform-box: view-box; transform-origin: 0 0; }
+  .menu .mp.a { transform: translateY(-3.5px) rotate(90deg); }
+  .menu .mp.b { transform: translateY(3.5px) rotate(90deg); }
+  .menu[aria-expanded="true"] .mp.a { transform: rotate(45deg); }
+  .menu[aria-expanded="true"] .mp.b { transform: rotate(-45deg); }
+  /* The panel begins under the header, so its words never meet the logo or Close, and it scrolls when doubled text needs
+     more than the window. --my is measured from the window's top, the panel's own top is one header lower. */
+  #main-nav { position: fixed; inset: var(--head-h) 0 0; z-index: 1; background: var(--c-ground); flex-direction: column; align-items: flex-start; justify-content: safe center; gap: var(--s-10); padding: var(--s-6) var(--gutter) max(var(--s-12), env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    --circle: var(--mx, 90%) calc(var(--my, 2rem) - var(--head-h)); clip-path: circle(0 at var(--circle)); visibility: hidden; transition: clip-path 300ms var(--ease-in-out), visibility 0s 300ms; }
+  .menu-open #main-nav { clip-path: circle(150% at var(--circle)); visibility: visible; transition: clip-path 440ms var(--ease-out), visibility 0s; }
+  #main-nav > .btn { flex: none; }
+  #main-nav ul { flex-direction: column; gap: var(--s-4); }
+  #main-nav ul a { font: var(--display-weight) min(var(--t-5), 13vw)/1.1 var(--font-display); letter-spacing: var(--display-track); color: var(--c-ink); display: inline-flex; align-items: center; gap: 0.75rem; }
+  #main-nav ul a .pi { width: 1.25rem; height: 1.25rem; }
+  html.menu-open { overflow: hidden; }
+  .site-head .logo { position: relative; z-index: 2; }
+}
+@media (min-width: 56em) { #main-nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; } #main-nav ul a .pi { display: none; } }
+/* The phone header's own "Book a call", while the hero's is out of sight (ui.js). Nothing moves when it comes: logo and Menu hold the two ends. */
+.nav .head-cta.btn { display: none; margin-left: auto; padding-inline: 0.75rem; white-space: nowrap; }
+@media (min-width: 22.5em) and (max-width: 55.99em) {
+  .cta-on:not(.menu-open) .nav .head-cta.btn { display: inline-flex; }
+  .js-motion.cta-on .nav .head-cta.btn { transition: opacity 200ms var(--ease-out), transform 140ms var(--ease-out), background-color 160ms ease; @starting-style { opacity: 0; } }
+}
+
+/* Entrances: once per load, under .js-motion only */
+.js-motion .k-w { display: inline-block; overflow: clip; padding-block: 0.22em 0.14em; margin-block: -0.22em -0.14em; vertical-align: top; }   /* room for serif ascenders and descenders: the reveal mask must never slice a glyph */
+.js-motion .k-w > span { display: inline-block; animation: k-rise 720ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.js-motion .k-up { animation: k-up 640ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes k-rise { from { transform: translateY(130%); } }   /* starts fully below the taller mask */
+@keyframes k-up { from { opacity: 0; transform: translateY(10px); } }
+
+/* Call stub. Left: what this is and what happens next. Right: the form. One column on a phone: heading, form, what happens next. */
+.callp .g { align-items: start; }
+@media (min-width: 56em) { .callp .g { grid-template-rows: auto 1fr; } .callp .form { grid-row: 1 / 3; } .callp .next { margin-top: var(--s-6); } }
+.next ol { list-style: decimal; padding-left: 1.25rem; margin-top: var(--s-3); display: grid; gap: var(--s-2); max-width: 34rem; }
+.next li::marker { color: var(--c-mute); font-variant-numeric: tabular-nums; }
+.form { display: grid; gap: var(--s-6); max-width: 34rem; position: relative; }
+.fld { display: grid; gap: var(--s-2); }
+.fld label { font-weight: var(--w-label); }
+.form input, .form textarea { width: 100%; background: var(--c-panel); border: 1px solid var(--c-mute); border-radius: 0.75rem; padding: 0.875rem 1rem; font-weight: 400; }   /* mute, not the hairline: an edge you must find needs 3:1 (4.7 or more in all three) */
+.form [aria-invalid="true"] { border-color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-ink); }
+.fld .err { font-weight: var(--w-label); }   /* ink and weight, with the thick border on the field: yellow is kept for what needs your yes */
+.form-sum { font-size: var(--t-1); font-weight: var(--w-label); }
+.form-sum:empty { position: absolute; }   /* in the page for screen readers, out of the layout */
+.form-state { min-height: 1.6em; display: flex; gap: 0.5rem; align-items: center; color: var(--c-ink-2); }
+
+.days { display: inline-block; vertical-align: top; }   /* the Sprint headline's "15 working days.", one box */
+.arrived .k-w > span, .arrived .k-up { animation: none; }   /* the page came in with a transition: one entrance, not two */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }   /* a plain crossfade: two headlines with different words are not one object, so nothing stretches from one to the other */
+  ::view-transition { pointer-events: none; }   /* a click during it goes to the new page, it is never swallowed */
+}
+/* One pair is one object: "15 working days" on Home's Sprint row and in the Sprint headline. Not on phones:
+   there the headline used to break the words over two lines. It keeps them on one now, so a phone could join. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 40em) {
+  .glide .offer-head .nb, .days { view-transition-name: sprint-days; }
+  ::view-transition-group(sprint-days) { animation-duration: 300ms; animation-timing-function: var(--ease-out); }
+  ::view-transition-old(sprint-days), ::view-transition-new(sprint-days) { inset-block-start: 50%; translate: 0 -50%; }   /* two line heights: centred on each other, the letters coincide */
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .logo svg, .pi .p, .menu .mp, .bloom svg.poster { transition: none; }
+  #main-nav { transition: none !important; }
+}
+@media (max-width: 55.99em) { .hero { min-height: 0; padding-top: var(--s-4); } }
+.btn:not(:has(.bm)) { padding-inline: 1.375rem; }
+.counter { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.story-art .sp { transition: scale 520ms var(--ease-out), stroke 240ms ease; }
+.story-art .sp.tuned { stroke: var(--c-heart-ink); stroke-width: 2; opacity: 1; scale: 1.06; }   /* one petal, a little longer: a small tweak */
+.story-art .sh { transform-box: view-box; transform-origin: 0 0; }
+.js-motion .story.pinned .story-art { max-width: min(34rem, calc(100svh - var(--head-h) - 12rem)); }
+@media (max-width: 55.99em) {
+  .js-motion .story.pinned .story-art { order: -1; max-width: min(78vw, 34svh); }
+  .js-motion .story.pinned .story-pin { gap: var(--s-6); margin-top: var(--s-6); }
+}
+/* Short phones: the whole stage has to fit under the header, so the day sits on one line and the flower gives way */
+@media (max-width: 55.99em) and (max-height: 48em) {
+  .js-motion .story.pinned .story-art { max-width: 26svh; }
+  .js-motion .story.pinned .counter { flex-direction: row; align-items: baseline; margin-bottom: var(--s-3); }
+  .counter .lbl.off { width: 0; min-width: 0; margin-right: calc(-1 * var(--s-2)); white-space: nowrap; }   /* gives up its room in the row, so "Later" starts on the left edge; keeps its line, so nothing moves up */
+  .js-motion .story.pinned .counter .num { font-size: var(--t-num); }
+  .js-motion .story.pinned .story-pin { gap: var(--s-4); margin-top: var(--s-4); }
+  .js-motion .story.pinned .story-rail { margin-top: var(--s-4); }
+}
+.offer .pi .p.on { transform: rotate(0deg); }
+@media (hover: hover) and (pointer: fine) { .offer:hover .pi .p.on { transform: rotate(90deg); } }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+html:not(.js) .demo-ctl, html:not(.js) .ask .acts, html:not(.js) .tasks { display: none; }
+.counter .num { display: grid; grid-template-areas: "n"; overflow: clip; padding-block: 0.06em; }
+.counter .nv { grid-area: n; }
+
+html { -webkit-tap-highlight-color: transparent; }   /* no grey flash on tap; buttons have their own :active press */

@@ -1,39 +1,29 @@
 ---
+import burst from '../svg/burst.svg?raw';
 import Base from '../layouts/Base.astro';
+
+// No form server yet: the button opens the visitor's own mail app. call.js reads the address from the form's data-to.
+// The email_off comments stop Cloudflare's address obfuscation from rewriting the visible address.
+const MAIL = 'thomas@pickdaisy.ai';
 ---
-<Base title="Book a call · t/m" description="Tell me about one team’s work you want a crew of AI agents to take on. I’ll arrange a one-hour call." action={false} canonical="/call/">
-<Fragment slot="head"><script is:inline>
-  /* ?offer= is read against a fixed list, before first paint, so the right heading shows from the first frame.
-     The raw value is never printed or stored; anything else shows the default. */
-  (function () { try { var o = new URLSearchParams(location.search).get('offer');
-    if (o === 'caio' || o === 'dd') document.documentElement.setAttribute('data-offer', o); } catch (e) {} })();
-</script></Fragment>
-<section aria-labelledby="h1"><div class="wrap g call-main">
-  <div class="c-1-7 stack">
-    <div class="pitch calm"><h1 id="h1" class="h1"><span class="v-d">Book a call</span><span class="v-caio">Pick one decision</span><span class="v-dd">Pick one company</span></h1>
-    <p class="lede"><span class="v-d">Tell me about one team’s work, and I’ll arrange a <span class="nw">one-hour</span> call.</span><span class="v-caio">Tell me about one decision, and I’ll arrange a <span class="nw">one-hour</span> call.</span><span class="v-dd">Tell me about one company, and I’ll arrange a <span class="nw">one-hour</span> call.</span></p></div>
-    <form id="req" class="form calm" action="/api/request" method="post" novalidate style="width:100%">
-      <div class="status warn nojs"><b>The form can’t send yet</b><p>This form needs JavaScript to send your request. If JavaScript is off in your browser, turn it on and reload this page.</p></div>
-      <div class="slot-summary"></div>
-      <input type="hidden" name="offer" id="offer" value="">
-      <div class="field-row"><label for="process"><span class="v-d">Which team’s work would you like a crew to take on?</span><span class="v-caio">Which decision about AI do you need to make?</span><span class="v-dd">What does the company say its AI does?</span></label>
-        <p class="help" id="process-help"><span class="v-d">One or two sentences: what the team does, how often, how many people. Leave out other people’s names and anything confidential.</span><span class="v-caio">One or two sentences: what you need to decide, and by when. Leave out other people’s names and anything confidential.</span><span class="v-dd">One or two sentences. Add the company’s name if you can share it. Leave out other people’s names and anything confidential.</span></p>
-        <textarea id="process" name="process" rows="4" required aria-describedby="process-help process-err"></textarea><p class="err" id="process-err" aria-live="polite"></p></div>
-      <div class="field-row"><label for="name">Your name</label>
-        <input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" aria-live="polite"></p></div>
-      <div class="field-row"><label for="email">Work email</label>
-        <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="email-err"><p class="err" id="email-err" aria-live="polite"></p></div>
-      <div class="field-row"><label for="company"><span class="v-d">Company (optional)</span><span class="v-caio">Company (optional)</span><span class="v-dd">Your company (optional)</span></label>
-        <input id="company" name="company" autocomplete="organization"></div>
-      <div class="field-row"><label for="heard">How did you hear about t/m? (optional)</label>
-        <p class="help" id="heard-help">It tells me which posts and introductions work.</p>
-        <input id="heard" name="heard" aria-describedby="heard-help"></div>
-      <p class="notice">I use these details to answer you and hold the call. The <a href="/privacy/">privacy notice</a> explains the rest.</p>
-      <div class="slot-status" id="status-live" aria-live="polite"></div>
-      <div class="submit-row"><button class="btn" type="submit" disabled>Send request</button></div>
-    </form>
-  </div>
-  <aside class="c-9-12 aside calm" aria-labelledby="aside-h"><h2 id="aside-h" class="h3"><span class="v-d">An hour on one team’s work.</span><span class="v-caio">An hour on one decision.</span><span class="v-dd">An hour on one company.</span></h2><p class="muted"><span class="v-d">You describe the work.</span><span class="v-caio">You describe the decision.</span><span class="v-dd">You describe the company.</span></p></aside>
+<Base path="/call/" cta={false} title="Book a call · daisy" description="Book a 1-hour call about a crew of AI agents for one of your teams.">
+<section class="phero callp" aria-labelledby="h1"><div class="wrap g">
+  <div class="c-1-5"><h1 id="h1" class="h1"><span class="k-w"><span style="--d:0ms">Book</span></span> <span class="k-w"><span style="--d:80ms">a</span></span> <span class="k-w"><span style="--d:139ms">call.</span></span></h1>
+  <p class="lede k-up" style="--d:260ms">Tell us about one team’s work.</p></div>
+  <form class="form c-7-12" method="post" data-to={MAIL} novalidate>
+    <p class="form-sum" role="status"></p>
+    <div class="fld"><label for="f-team">Which team, and what does it do?</label><p class="err" id="e-team" hidden></p><p class="muted" id="h-team">One or two sentences. Add how often the work happens and how many people do it. Leave out other people’s names and anything confidential.</p><textarea id="f-team" name="team" aria-describedby="h-team e-team" required rows="4"></textarea></div>
+    <div class="fld"><label for="f-name">Your name</label><p class="err" id="e-name" hidden></p><input id="f-name" name="name" aria-describedby="e-name" required autocomplete="name"></div>
+    <div class="fld"><label for="f-company">Company (optional)</label><input id="f-company" name="company" autocomplete="organization"></div>
+    <div class="fld"><label for="f-heard">How did you hear about daisy? (optional)</label><p class="muted" id="h-heard">It tells us which posts and introductions work.</p><input id="f-heard" name="heard" aria-describedby="h-heard"></div>
+    <!--email_off--><p class="nojs">Email us at <a href={`mailto:${MAIL}`}>{MAIL}</a>. Tell us your name, which team, and what it does.</p><!--/email_off-->
+    <div class="fld mail" hidden><p class="muted" id="h-send">Your email app opens with your answers filled in. Nothing is sent until you send the email.</p>
+      <div><button class="btn" type="submit" aria-describedby="h-send" disabled><Fragment set:html={burst} />Open email app</button></div></div>
+    <div class="form-state" role="status"></div>
+    <!--email_off--><template id="tpl-after"><div><p class="form-sum">Did you send the email?</p><p>If not, send it from your email app. If no email opened, send your answers to {MAIL}. They’re still on this page.</p></div></template><!--/email_off-->
+  </form>
+  <div class="next c-1-5"><h2 class="h3">What happens next.</h2>
+    <ol><li>You send the email.</li><li>We reply to arrange a <span class="nb">1-hour</span> call.</li><li>On the call, we talk about your team’s work.</li></ol></div>
 </div></section>
 <Fragment slot="scripts"><script>
   import '../scripts/call.js';

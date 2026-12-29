@@ -1,20 +1,17 @@
 ---
-import Mark from './Mark.astro';
-import { offers, type Current } from './offers';
-interface Props { current?: Current; action?: boolean }
-const { current, action = true } = Astro.props;
-const inServices = offers.some((o) => o.key === current);
+import burst from '../svg/burst.svg?raw';
+import mark from '../svg/mark.svg?raw';
+import menu from '../svg/menu.svg?raw';
+import petal0 from '../svg/petal0.svg?raw';
+import petal1 from '../svg/petal1.svg?raw';
+import petal2 from '../svg/petal2.svg?raw';
+
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
 ---
-<header class="site-head"><div class="wrap"><div class="nav">
-  <Mark calm />
-  <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
-  <nav id="main-nav" class="calm" aria-label="Main" data-menu><ul>
-    <li class="svc">
-      <a class="svc-link" href="/#services" aria-current={inServices ? 'true' : undefined}>Services</a>
-      <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-panel" aria-current={inServices ? 'true' : undefined}>Services<span class="slash" aria-hidden="true"></span></button>
-      <div class="svc-panel" id="svc-panel"><p class="svc-label" aria-hidden="true">Services</p><ul aria-label="Services">{offers.map((o) => <li class="svc-item"><a href={o.href} aria-current={current === o.key ? 'page' : undefined}><span class="slash" aria-hidden="true"></span><b>{o.nav}</b></a></li>)}</ul></div>
-    </li>
-    <li><a href="/#how">How it works</a></li>
-    <li><a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a></li>
-  </ul>{action && <a class="btn btn-sm btn-quiet" href="/call/">Book a call</a>}</nav>
-</div></div></header>
+<header class="site-head"><div class="wrap nav">
+  <a class="logo" href="/" aria-label="daisy, home"><Fragment set:html={mark} /><span>daisy</span></a>
+  {cta && <a class="btn btn-quiet head-cta" href="/call/">Book a call</a>}
+  <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav"><Fragment set:html={menu} /><span class="ml">Menu</span></button>
+  <nav id="main-nav" aria-label="Main"><ul><li><a href="/#services"><Fragment set:html={petal0} />Services</a></li><li><a href="/#how"><Fragment set:html={petal1} />How it works</a></li><li><a href="/#who"><Fragment set:html={petal2} />About</a></li></ul><a class="btn btn-quiet" href="/call/" data-burst><Fragment set:html={burst} />Book a call</a></nav>
+</div></header>

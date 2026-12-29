@@ -1,0 +1,84 @@
+/* B, Night garden: a dark garden seen from its middle. The flower stands in the centre of the hero and of the story, with
+   the words around it; serif display, sans text. One band has its own ground, the crew at work; everywhere else distance
+   and a few hairlines do the parting. */
+:root { --w-label: 550; }   /* light on dark reads thinner (halation): one notch heavier */
+body { font-weight: 430; }
+.display, .h1, .h2, .h3, .say, .stat .n, .counter .num { font-variation-settings: "opsz" 72; }
+/* Heavier, not brighter: every text in a quieter colour carries the same weight */
+.lede, .muted, .note, .src, .offer-value, .chapter p, .counter .lbl, .demo-top p, .demo-task, .step .what, .step .res, .msg blockquote, .ask .find, .cloud p, .stopline, .foot p, .foot nav a, .form-state { font-weight: var(--w-2); }
+@media (min-width: 56em) { #main-nav ul a { font-weight: var(--w-2); } }
+
+/* One reading edge down the page: services, who, the close's field, the call form and the footer all start on column 6 */
+:root { --axis: calc((100% + min(clamp(1rem, 2vw, 2rem), 4.2vw)) * 5 / 12); }
+@media (min-width: 56em) { .c-7-12 { grid-column: 6 / 13; } }
+
+/* The band is one step lighter than the night, so what stands in it steps up with it; the switch's trough goes back down */
+.band { --c-trough: #0B1510; --c-ask: #1A2E24; --c-hair: #2A3F34; --c-hair-strong: #577164; --c-quiet-hover: #20362B; }
+
+/* On the yellow button a yellow heart is invisible, and petals around nothing look like a loading sign */
+.btn:not(.btn-quiet) .bm .h { fill: currentColor; }
+
+.pitch .lede, .close .lede { text-wrap: balance; }
+/* "Skip the pilot." missed one line by 2 px at 390. From 20em on, so doubled text may still grow and break. */
+@media (min-width: 20em) and (max-width: 39.99em) { .hero-center .display { font-size: min(var(--t-6), 14.5vw); } }
+/* The Sprint headline: "A crew in" / "15 working days." The second line is 7.1 em wide and never breaks; 12.2vw is what fits. */
+@media (min-width: 20em) { .phero .display { font-size: min(var(--t-display), 12.2vw); } .phero .days { white-space: nowrap; } }
+
+.bloom { --poster-live: 0; }
+.poster .pt { opacity: 0.4; }
+.hero-center .wrap { display: grid; justify-items: center; text-align: center; gap: 0; }
+/* Spare height goes to the flower, never to the words: what is left under the header once headline, sentence, button and
+   their air (28.75rem) have their room. 368 px at 1280x800, 620 at 1920x1080, 768 at 2560x1284. */
+.hero-center .bloom { max-width: none; width: max(46svh, min(48rem, 100svh - 28.75rem)); }
+.hero-center .pitch { display: grid; justify-items: center; margin-top: var(--s-6); }
+.hero-center .lede { max-width: 34rem; }
+@media (max-width: 55.99em) {
+  .hero-center .bloom { width: min(86vw, 38svh); }   /* the headline is one line, the flower gets the room */
+  .hero-center .pitch { margin-top: var(--s-8); }
+}
+
+/* Services: the question stays on the left while the four answers pass */
+@media (min-width: 56em) {
+  .services .wrap { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); }
+  .services h2 { position: sticky; top: calc(var(--head-h) + var(--s-8)); align-self: start; max-width: 8ch; }
+  .offers { margin-top: 0; }
+  .offer:first-child { padding-top: 0; }
+}
+
+/* The story: the day on the left, the flower in the middle, what happens on the right */
+@media (min-width: 64em) {
+  .js-motion .story.pinned h2 { text-align: center; }
+  /* up to 80em the flower gives way to the words beside it */
+  .js-motion .story.pinned .story-pin { grid-template-columns: minmax(0, 1fr) min(25rem, 100svh - 20rem) minmax(0, 1fr); gap: var(--s-8) var(--s-12); }
+  .js-motion .story.pinned .story-text { display: contents; }
+  .js-motion .story.pinned .story-art { grid-area: 1 / 2; max-width: none; }
+  .js-motion .story.pinned .counter { grid-area: 1 / 1; align-items: flex-end; margin: 0; }
+  .js-motion .story.pinned .counter .num { justify-items: end; }   /* a leaving 15 keeps its right edge while Later comes in */
+  .js-motion .story.pinned .chapters { grid-column: 3; grid-row: 1; align-items: center; }
+  .js-motion .story.pinned .story-rail { grid-area: 2 / 2; width: 100%; margin: 0; }
+}
+@media (min-width: 80em) {
+  .chapter p:not(.day) { font-size: var(--t-1); line-height: 1.45; }
+  .js-motion .story.pinned .story-pin { grid-template-columns: minmax(0, 1fr) min(32rem, 100svh - 20rem) minmax(0, 1fr); }
+}
+@media (min-width: 120em) { .js-motion .story.pinned .story-pin { grid-template-columns: minmax(0, 1fr) min(38rem, 100svh - 20rem) minmax(0, 1fr); } }
+
+/* The demo: a gap of 1.4 grid gaps puts 7fr / 5fr on column 8, so the card, and the line on where it runs, share that edge */
+@media (min-width: 64em) { .demo { column-gap: calc(1.4 * clamp(1rem, 2vw, 2rem)); } }
+.ask { box-shadow: 0 0 0 1px var(--c-heart); }
+.crewmap .h { stroke: var(--c-ink); }
+.crewmap[data-s="ask"] .you, .crewmap[data-s="sent"] .you { color: var(--c-on-heart); }
+.btn-quiet { box-shadow: inset 0 0 0 1px var(--c-ink-2); }
+
+/* Sprint: the flower stands in the middle here too, the words under it; what you get is said in the serif, without rules */
+.phero:not(.callp) .g > * { grid-column: 1 / -1; }
+.phero .hero-art { order: -1; }
+.phero .bloom { width: min(18rem, 60vw, 34svh); }
+.phero .pitch { display: grid; justify-items: center; text-align: center; }
+.deliver { gap: var(--s-8); }
+.deliver li { border: 0; padding-top: 0; }
+.deliver .big { font: var(--display-weight) var(--t-2)/1.25 var(--font-display); letter-spacing: var(--h3-track); }
+.run li { border: 0; padding-block: var(--s-4); }
+
+/* The close is the last statement: the question left, the field for its answer on the page's reading edge */
+.close h2 { font-size: var(--t-say); }

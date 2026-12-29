@@ -31,7 +31,7 @@ const open = async (path, { viewport = { width: 1280, height: 800 }, ...opts } =
   const page = await context.newPage();
   page.errors = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error') page.errors.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error') page.errors.push(`${m.text()} ${m.location().url}`); });
   const res = path == null ? null : await page.goto(base + path, { waitUntil: 'load' });
   page.close2 = () => context.close();
   return { page, res, context };

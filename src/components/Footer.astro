@@ -1,15 +1,11 @@
 ---
-import Mark from './Mark.astro';
-import Seam from './Seam.astro';
-interface Props { action?: boolean }
-const { action = true } = Astro.props;
+import mark from '../svg/mark.svg?raw';
 ---
-<footer class="site-foot"><div class="wrap">
-  <Seam lines={0} pull={0} />
-  <div class="foot g">
-    <div class="stack c-1-6 calm"><Mark />
-      <p>Skip the pilot. Within weeks, AI agents are doing real work for one of your teams.</p>{action && <p><a class="btn btn-quiet" href="/call/">Book a call</a></p>}</div>
-    <div class="stack-s c-8-12 calm"><ul><li><a href="/privacy/">Privacy notice</a></li></ul>
-      <p>t/m is run by Thomas Moerman.</p></div>
-  </div>
+<footer class="site-foot"><div class="wrap g foot">
+  <div class="c-1-5"><a class="logo" href="/" aria-label="daisy, home"><Fragment set:html={mark} /><span>daisy</span></a></div>
+  <nav class="c-7-12" aria-label="Footer"><ul>
+    <li><a href="/#services">Services</a></li><li><a href="/#how">How it works</a></li><li><a href="/#who">About</a></li><li><a href="/call/">Book a call</a></li>
+    <li><a role="link" aria-disabled="true">Privacy notice</a></li>
+  </ul></nav>
+  <p class="c-7-12">pickdaisy.ai</p>
 </div></footer>

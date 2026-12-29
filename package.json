@@ -1,5 +1,5 @@
 {
-  "name": "tm-site",
+  "name": "daisy",
   "private": true,
   "type": "module",
   "version": "0.0.1",
@@ -10,7 +10,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0",
     "astro": "7.5.2"
   },
   "devDependencies": {

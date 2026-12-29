@@ -1,0 +1,6 @@
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font names are not hashed: give a changed font a new file name.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

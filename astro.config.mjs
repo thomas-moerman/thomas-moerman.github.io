@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
 
+// Every page is static, so no adapter: wrangler.jsonc serves dist/ as Workers static assets.
 export default defineConfig({
-  adapter: cloudflare({ imageService: 'passthrough' }),
-  session: false,
+  site: 'https://pickdaisy.ai',
+  compressHTML: true,
   devToolbar: { enabled: false },
 });

@@ -1,0 +1,17 @@
+/* Direction B, Night garden: a deep ink-green night, petal-white type and petals, the yellow heart bright
+   enough to be text and the filled button. Contrast on ground: ink 16.5, ink-2 11.3, mute 7.0, heart 11.1. */
+@font-face { font-family: "Rethink Sans"; src: url("/fonts/RethinkSans-var.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/Newsreader-var.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --c-ground: #0B1510; --c-panel: #111F18; --c-ask: #15261D;
+  --c-ink: #F4F1E6; --c-ink-2: #C2CCC4; --c-mute: #93A39A;
+  --c-hair: #22342A; --c-hair-strong: #3A5045;
+  --c-heart: #F6C026; --c-heart-ink: #F6C026; --c-heart-line: #F6C026;
+  --c-btn: #F6C026; --c-btn-text: #0B1510; --c-btn-hover: #FFD45A; --c-quiet-hover: #17291F;
+  --focus: #F6C026;
+  --c-on-heart: #0B1510;
+  --font: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --display-weight: 400; --display-track: -0.03em; --h2-track: -0.02em; --h3-track: -0.01em;
+}

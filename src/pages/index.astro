@@ -1,96 +1,110 @@
 ---
+import burst from '../svg/burst.svg?raw';
+import crewmap from '../svg/crewmap.svg?raw';
+import petal0 from '../svg/petal0.svg?raw';
+import petal1 from '../svg/petal1.svg?raw';
+import petal2 from '../svg/petal2.svg?raw';
+import petal3 from '../svg/petal3.svg?raw';
+import poster from '../svg/poster.svg?raw';
+import stepDone from '../svg/stepDone.svg?raw';
+import story from '../svg/story.svg?raw';
+import stepWait from '../svg/stepWait.svg?raw';
+import spin from '../svg/spin.svg?raw';
 import Base from '../layouts/Base.astro';
-import Seam from '../components/Seam.astro';
-import Words from '../components/Words.astro';
 import Close from '../components/Close.astro';
-import { offers } from '../components/offers';
-const results = [
-  { id: 'w1', value: '1.5', unit: 'years', what: 'of engineering time, estimated, done in 6 weeks', src: 'Nearly 3,500 files that test the software.' },
-  { id: 'w2', value: '180', what: 'software services upgraded by one engineer in a month', src: 'Earlier, three engineers had done about 50 in a quarter.' },
-  { id: 'w3', value: '2,500', what: 'code changes shipped by one person in a month', src: 'By their own count.' },
-];
-const stops = [['Working day', '1', 'I understand the problem.'], ['Working day', '15', 'Your crew is up and running.'], [null, 'Later', 'You can make small tweaks yourself.']];
+import { TASKS } from '../data/tasks.js';
+
+const task = TASKS[0];
 ---
-<Base title="t/m · AI agents doing your team’s work, in weeks" description="Skip the pilot. Within weeks, AI agents are doing real work for one of your teams.">
-<section class="hero" aria-labelledby="h1"><div class="wrap hero-main g">
-  <div class="pitch c-1-6 calm">
-    <h1 id="h1" class="display"><Words text="Skip the pilot." step={70} /></h1>
-    <p class="lede k-up" style="--d:220ms">Within weeks, AI agents are doing real work for one of your teams.</p>
-    <a class="btn k-up" style="--d:300ms" href="/call/">Book a call</a>
-  </div>
-  <div class="hero-seam c-all"><Seam lines={3} pull="hero" hero /></div>
-  <div class="readout c-7-12 calm" role="group" aria-labelledby="results-h">
-    <h2 id="results-h" class="h3 k-fade">What people did with AI.</h2>
-    <div class="figs">{results.map((r) => <figure class="stat k-fade" data-fig={r.id}><p class="n"><span class="roll" data-value={r.value}>{r.value}</span>{r.unit && <Fragment> <span class="u">{r.unit}</span></Fragment>}</p>
-<figcaption><span class="w">{r.what}</span><span class="src">{r.src}</span></figcaption></figure>)}</div>
-    <p class="note k-fade">Public results that people reported about their own work.</p>
+<Base path="/" title="daisy · AI agents doing your team’s work, in weeks" description="Skip the pilot. Within weeks, AI agents are doing real work for one of your teams.">
+<section class="hero hero-center" aria-labelledby="h1"><div class="wrap">
+  <figure class="bloom" data-flower='{"petals": 13, "spacing": 10, "heart": 360, "heartRatio": 0.2, "delay": 450, "breath": true, "rot": -1.5707963267948966, "inner": 0.21, "outer": 0.96, "width": 0.46}'>
+  <Fragment set:html={poster} />
+  
+</figure>
+  <div class="pitch">
+    <h1 id="h1" class="display"><span class="k-w"><span style="--d:0ms">Skip</span></span> <span class="k-w"><span style="--d:80ms">the</span></span> <span class="k-w"><span style="--d:139ms">pilot.</span></span></h1>
+    <p class="lede k-up" style="--d:260ms">Within weeks, AI agents are doing real work for one of your teams.</p>
+    <a class="btn k-up" style="--d:360ms" href="/call/" data-burst><Fragment set:html={burst} />Book a call</a>
   </div>
 </div></section>
-<script is:inline>
-  /* Each figure arrives when the hero stroke's head passes its left edge, on the stroke's own clock and curve;
-     figures in one column follow 140 ms apart. The heading arrives with the first, the note after the last. */
-  (function () {
-    var W = innerWidth, S = 26, d = [];
-    var arrival = function (x) { var p = Math.min(1, Math.max(0, (x + 4 * S) / (W + 8 * S))); return 1600 * (1 - Math.cbrt(1 - p)); };
-    var figs = document.querySelectorAll('.readout [data-fig]');
-    figs.forEach(function (f, i) { var t = Math.round(350 + arrival(f.getBoundingClientRect().left) + 140 * i); d.push(t); f.style.setProperty('--d', t + 'ms'); });
-    document.querySelector('#results-h').style.setProperty('--d', (d[0] - 60) + 'ms');
-    document.querySelector('.readout .note').style.setProperty('--d', (d[d.length - 1] + 200) + 'ms');
-    window.tmFigDelays = d;
-  })();
-</script>
-<section id="services" aria-labelledby="services-h"><div class="wrap">
-  <div class="sec-body first">
-<h2 id="services-h" class="h2 calm">Four ways to begin.</h2>
-<ul class="offers sec-body">
-{offers.map((o) => <li class="offer g" data-field-level="0"><div class="offer-head c-1-5 calm"><span class="slash" aria-hidden="true"></span><h3 class="h3"><a class="offer-link" href={o.href}>{o.name}</a></h3></div>
-    <div class="offer-body c-7-12 calm"><p class="offer-value">{o.value}</p></div></li>)}
-</ul>
+<section id="crew" class="band" aria-labelledby="crew-h"><div class="wrap">
+  <h2 id="crew-h" class="say"><span>Many agents do the work.</span> <span>One person says yes.</span></h2>
+  <p class="big muted">In every crew we build, a person approves before anything is sent, published, deleted or added to your code.</p>
+  <div class="demo" data-demo data-s="ask">
+    <div class="demo-top">
+      <p class="demo-label"><span class="tag">Demonstration</span><span><span class="nb">A made-up task.</span> <span class="nb">Nothing is sent.</span></span></p>
+      <div class="demo-ctl"><button type="button" data-act="stop" hidden>Stop</button><button type="button" data-act="again">Run it again</button></div>
+    </div>
+    <div class="crew-now">
+      <div class="crewmap" data-s="ask"><Fragment set:html={crewmap} /><span class="you" aria-hidden="true">You</span></div>
+      <p class="crew-state">Waiting for you</p>
+    </div>
+    <div class="demo-main">
+      <div class="demo-pick">
+        <div class="tasks" role="group" aria-label="Choose a task">{TASKS.map((t, i) => <button type="button" aria-pressed={i ? 'false' : 'true'}>{t.name}</button>)}</div>
+        <p class="demo-task">Task<b>{task.title}</b></p>
+      </div>
+      <ol class="steps" aria-label="The crew’s steps">{task.steps.map(([who, what, res, flag]) => <li class="step" data-s="done"><span class="ico"><Fragment set:html={stepDone} /></span><p><span class="who">{who}</span> <span class="what">{what}</span><span class="st">Done</span></p><p class="res">{flag && <><span class="flag">{flag}</span>{' '}</>}{res}</p></li>)}</ol>
+    </div>
+    <div class="crew-side">
+      <div class="ask" id="ask" role="group" aria-labelledby="ask-h">
+        <h3 id="ask-h">Needs your yes</h3>
+        <div class="msg msg-in" hidden><p class="lbl" id="ask-in">{task.inLabel}</p><blockquote>{task.message.map((t) => <p>{t}</p>)}</blockquote></div>
+        <div class="msg msg-out"><p class="lbl">{task.outLabel}</p><blockquote>{task.draft.map((t) => <p>{t}</p>)}</blockquote></div>
+        <p class="find">{task.finding}</p>
+        <p class="q">{task.question}</p>
+        <div class="acts"><button type="button" class="btn" data-act="approve">{task.approve}</button><button type="button" class="btn btn-quiet" data-act="hold">Not now</button></div>
+      </div>
+      <div class="outcome" hidden></div>
+      <p class="vh demo-live" aria-live="polite"></p>
+    </div>
   </div>
+  <div class="g cloud"><h3 class="h3 c-1-7">Runs in your own cloud.</h3>
+    <div class="c-8-12"><p>Your Azure, AWS or Google account.</p><a class="link" href="#security">See security fixes and training</a></div></div>
 </div></section>
-<section aria-labelledby="trust-h"><div class="wrap">
-  <Seam lines={1} pull={6} />
-  <div class="sec-body">
-<div class="g"><div class="stack c-1-7 calm"><h2 id="trust-h" class="h2">A crew your board can approve.</h2>
-<p class="big muted">A crew is a group of AI agents that takes on the work of one team.</p></div></div>
-<ul class="items sec-body">
-  <li class="item calm"><h3 class="h3">Runs in your own cloud.</h3><p>The crew works inside accounts you own, such as your Azure, AWS or Google account.</p></li>
-  <li class="item calm"><h3 class="h3">A person says yes first.</h3><p>In every crew I build, a person approves before anything is added to your code, sent, published or deleted.</p></li>
-</ul>
-<p class="calm" style="margin-top:var(--s-6)"><a class="link" href="/security/">Read about security work</a></p>
-  </div>
+<section id="services" class="sec services" aria-labelledby="services-h"><div class="wrap">
+  <h2 id="services-h" class="h2">Four ways to begin.</h2>
+  <ul class="offers"><li class="offer"><div class="offer-head"><Fragment set:html={petal0} /><h3 class="h3"><a href="/services/sprint/">Sprint, <span class="nb">15 working days</span></a></h3></div>
+    <p class="offer-value">Give one team more capacity with a crew of AI agents.</p></li><li class="offer"><div class="offer-head"><Fragment set:html={petal1} /><h3 class="h3"><a href="/call/">Chief AI Officer</a></h3></div>
+    <p class="offer-value">We work with you 2 days a month.</p></li><li class="offer"><div class="offer-head"><Fragment set:html={petal2} /><h3 class="h3"><a href="/call/">Due diligence</a></h3></div>
+    <p class="offer-value">Know whether the AI is real before you invest.</p></li><li class="offer" id="security"><div class="offer-head"><Fragment set:html={petal3} /><h3 class="h3"><a href="/call/">Security fixes and training</a></h3></div>
+    <p class="offer-value">Every fix needs your yes.</p></li></ul>
 </div></section>
-<section id="how" aria-labelledby="how-h"><div class="wrap">
-  <Seam lines={0} pull={4} />
-  <div class="sec-body">
-<div class="g">
-  <div class="c-1-5 stack">
-    <h2 id="how-h" class="h2 calm">From one call to a crew.</h2>
-    <ol class="steps">
-      <li class="calm"><h3 class="h3">You pick the team to start with.</h3></li>
-      <li class="calm"><h3 class="h3">The crew works fast and securely.</h3><p>The crew works in accounts you own, and only someone at your company can add to your code. When a check fails, the crew stops until someone has read what went wrong.</p></li>
-    </ol>
+<section id="how" class="sec story" aria-labelledby="how-h"><div class="story-stage"><div class="wrap">
+  <h2 id="how-h" class="h2">From one call to a crew.</h2>
+  <div class="story-pin">
+    <div class="story-text">
+      <p class="counter" aria-hidden="true"><span class="lbl">Working day</span><span class="num">1</span></p>
+      <ol class="chapters">
+        <li class="chapter on"><p class="day">Working day <b>1</b></p><h3 class="h3">We understand the problem.</h3></li>
+        <li class="chapter"><p class="day">Working days <b>2 to 14</b></p><h3 class="h3">The crew works fast and securely.</h3><p>It works in accounts you own, and only someone at your company can add to your code. When a check fails, the crew stops until someone has read what went wrong.</p></li>
+        <li class="chapter"><p class="day">Working day <b>15</b></p><h3 class="h3">Your crew is up and running.</h3><p>It works alongside your team, on real tasks.</p></li>
+        <li class="chapter"><p class="day"><b>Later</b></p><h3 class="h3">You can make small tweaks yourself.</h3></li>
+      </ol>
+      <div class="story-rail" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="story-art" aria-hidden="true"><Fragment set:html={story} /></div>
   </div>
-  <figure class="tl c-7-12" aria-label="Timeline in working days">
-    <div class="tl-band" aria-hidden="true"><i></i><i></i><i></i></div>
-    <ol class="tl-stops">{stops.map(([u, n, b]) => <li class="calm"><b class="tl-d">{u && <Fragment><span class="tl-u">{u}</span> </Fragment>}<span class="tl-n">{n}</span></b><span class="tl-b">{b}</span></li>)}</ol>
-  </figure>
-</div>
-  </div>
+</div></div></section>
+<section class="sec results" aria-labelledby="res-h"><div class="wrap">
+  <h2 id="res-h" class="h2">What other people did with AI.</h2>
+  <p class="note">Public results that people reported about their own work.</p>
+  <div class="figs"><figure class="stat"><p class="n">1.5 <span class="u">years</span></p>
+      <figcaption><span>of engineering time, estimated, to update nearly 3,500 files of software tests by hand. With AI, the update took 6 weeks.</span><span class="src">Reported April 2025.</span></figcaption></figure><figure class="stat"><p class="n">180</p>
+      <figcaption><span>software services upgraded by one engineer in a month</span><span class="src">Earlier, in mid-2025, three engineers had done about 50 in a quarter.</span></figcaption></figure><figure class="stat"><p class="n">2,500</p>
+      <figcaption><span>code changes made live by one person in a month</span><span class="src">By their own count, reported September 2026.</span></figcaption></figure></div>
 </div></section>
-<section aria-labelledby="who-h"><div class="wrap">
-  <Seam lines={2} pull={0} />
-  <div class="sec-body">
-<div class="g"><h2 id="who-h" class="h2 c-1-5 calm">You work with me.</h2>
-<div class="stack c-7-12 calm"><p class="big">I’m Thomas Moerman. I hold an MSc in Artificial Intelligence, and I design and build crews of AI agents. I spent years in a sector where nothing counts until it’s checked.</p>
-<a class="link" href="/about/">About me</a></div></div>
-  </div>
+<section id="who" class="sec" aria-labelledby="who-h"><div class="wrap g">
+  <h2 id="who-h" class="h2 c-1-5">Who builds your crew.</h2>
+  <p class="big c-7-12">Our founder, Thomas Moerman, holds an MSc in Artificial Intelligence and spent years in a sector where nothing counts until it’s checked.</p>
 </div></section>
-<Close id="final-h" title="Which team comes first?" />
+<Close title="Which team comes first?" />
+<template id="tpl-p-wait"><Fragment set:html={stepWait} /></template>
+<template id="tpl-p-run"><Fragment set:html={spin} /></template>
+<template id="tpl-p-done"><Fragment set:html={stepDone} /></template>
 <Fragment slot="scripts"><script>
-  import '../scripts/figures.js';
-  import '../scripts/levels.js';
-  import '../scripts/timeline.js';
-  window.tmFigures(window.tmFigDelays || []);
+  import '../scripts/story.js';
+  import '../scripts/demo.js';
 </script></Fragment>
 </Base>
